@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Air Conditioner Remote (エアコン) Translation Guide: Cool, Heat &amp; Dry — TabiKit JP</title>
+  <meta name="description" content="Interactive Japanese air conditioner remote (エアコン) decoder: 冷房 (Cool), 暖房 (Heat), 除湿 (Dry), 送風 (Fan), 温度 (Temperature), 風量, and タイマー cancel buttons explained.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://oppo2357.github.io/tabikit-jp/japanese-air-conditioner-remote.html">
+  <meta property="og:url" content="https://oppo2357.github.io/tabikit-jp/japanese-air-conditioner-remote.html">
+  <meta property="og:title" content="Japanese Air Conditioner Remote (エアコン) Translation Guide: Cool, Heat &amp; Dry — TabiKit JP">
+  <meta property="og:description" content="Tap any Japanese AC remote button to see its English meaning, why temperature arrows fail in Dry/Fan mode, and how to cancel a blinking timer.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which button is Cool and which is Heat on a Japanese AC remote?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "冷房 (reibo) is Cool, 暖房 (danbo) is Heat, 除湿 (joshitsu) is Dry/Dehumidify, and 送風 (sofu) is Fan only. Always press 冷房 or 暖房 first before pressing the temperature arrows (温度 ▲ / ▼)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the room still hot after I lowered the temperature on a Japanese AC remote?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check the mode shown on the remote's LCD screen. If the unit is in 暖房 (Heat), 除湿 (Dry), or 送風 (Fan), lowering the temperature arrows will not blow cold air. Press 冷房 (Cool) first, then set 22–25°C."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Japanese AC heating (暖房) take minutes to blow warm air or pause in winter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Japanese split heat pumps preheat the indoor coil for 3 to 5 minutes before blowing air so they do not blast cold air into the room. In freezing weather they also pause briefly for an outdoor defrost cycle before resuming warm airflow."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop a blinking timer light that turns my AC off at night?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Press 取消 (torikeshi / Cancel) on the remote to clear any scheduled On or Off timer (タイマー) while keeping the air conditioner running."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html?tab=controls&amp;appliance=ac" class="brand" aria-label="TabiKit JP home">
+        <span class="brand-mark" aria-hidden="true">TK</span>
+        <span class="brand-name">TabiKit JP</span>
+      </a>
+      <a href="./index.html?tab=controls&amp;appliance=ac" class="btn btn-outline btn-compact">All 4 room panels</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html?tab=controls">TabiKit JP</a>
+      <span aria-hidden="true">/</span>
+      <span>Air conditioner remote</span>
+    </nav>
+
+    <header class="guide-hero">
+      <h1>Japanese air conditioner remote (<span lang="ja">エアコン</span>) translation guide</h1>
+      <p class="guide-lead">Tap any button on the interactive AC remote below to decode Cool, Heat, Dry, Fan, temperature arrows, and timer cancel controls.</p>
+    </header>
+
+    <section class="two-col controls-split" aria-label="Interactive air conditioner remote decoder">
+      <div class="col-input">
+        <p class="diagram-prompt">Tap any Japanese button on the diagram below to see what it does.</p>
+        <div class="svg-stage" id="guide-svg-stage"></div>
+      </div>
+
+      <div class="col-result" id="guide-control-result" aria-live="polite">
+        <div class="verdict-banner" id="guide-verdict-banner">
+          <p class="verdict-text" id="guide-verdict-text">Cool mode. Select this before setting temperature.</p>
+        </div>
+        <div class="result-body">
+          <div class="control-term-row">
+            <span class="control-kanji" id="guide-kanji" lang="ja">冷房</span>
+            <span class="control-romaji" id="guide-romaji">reibo</span>
+          </div>
+          <p class="reason-text" id="guide-explanation"></p>
+          <div class="hazard-box" id="guide-hazard-box" hidden>
+            <p class="hazard-title" id="guide-hazard-title">Warning</p>
+            <p class="hazard-body" id="guide-hazard-body"></p>
+          </div>
+          <p class="tip-text" id="guide-tip" hidden></p>
+          <div class="result-bottom-bar">
+            <div class="action-bar-row">
+              <a href="./index.html?tab=controls&amp;appliance=ac" class="btn btn-primary action-link">Open full 4-panel room decoder</a>
+            </div>
+            <div class="sources-row">
+              <span class="sources-label">Standard Daikin / Panasonic / Mitsubishi remote markings</span>
+              <span class="verified-date mono">Verified 2026-12-29</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Two traps that confuse travelers on Japanese AC remotes</h2>
+      <p><strong>1. Choose mode before temperature:</strong> Always press <span lang="ja">冷房</span> (Cool) or <span lang="ja">暖房</span> (Heat) first before pressing <span lang="ja">温度 ▲ / ▼</span>. Pressing temperature arrows while the remote is in <span lang="ja">除湿</span> (Dry) or <span lang="ja">送風</span> (Fan) often does nothing, and lowering the temperature in <span lang="ja">暖房</span> (Heat) will not blow cold air.</p>
+      <p><strong>2. Winter preheat &amp; defrost pause:</strong> When you press <span lang="ja">暖房</span> (Heat), the flap opens and stays silent for 3 to 5 minutes while preheating the coil. In freezing weather, it also pauses briefly for defrost before resuming warm airflow—wait a few minutes before pressing buttons again.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Complete AC remote Kanji table (<span lang="ja">エアコン</span>)</h2>
+      <div class="table-scroll">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Japanese label</th>
+              <th>Romaji</th>
+              <th>Meaning &amp; tip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td lang="ja"><strong>運転 / 停止</strong></td>
+              <td>unten / teishi</td>
+              <td>Power On / Off (sometimes two separate buttons).</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>冷房</strong></td>
+              <td>reibo</td>
+              <td>Cool mode. Select this first before lowering <span lang="ja">温度</span>.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>暖房</strong></td>
+              <td>danbo</td>
+              <td>Heat mode. Wait 3–5 minutes for warm air to begin.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>除湿</strong></td>
+              <td>joshitsu</td>
+              <td>Dry / dehumidify mode. Gentle cooling; temperature arrows may be locked.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>送風</strong></td>
+              <td>sofu</td>
+              <td>Fan only (circulates room air without cooling or heating).</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>自動</strong></td>
+              <td>jido</td>
+              <td>Auto mode (chooses Cool or Heat automatically).</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>温度 ▲ / ▼</strong></td>
+              <td>ondo</td>
+              <td>Target temperature in Celsius (<span class="mono">22℃ ≈ 72°F</span>, <span class="mono">25℃ ≈ 77°F</span>).</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>風量</strong></td>
+              <td>furyo</td>
+              <td>Fan speed: <span lang="ja">自動</span> Auto, <span lang="ja">静</span> Quiet, <span lang="ja">弱</span> Low, <span lang="ja">中</span> Med, <span lang="ja">強</span> High.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>風向</strong></td>
+              <td>fuko</td>
+              <td>Airflow louver angle or <span lang="ja">スイング</span> (Swing).</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>タイマー / 取消</strong></td>
+              <td>taima / torikeshi</td>
+              <td>On/Off timer schedule and Cancel button (clears blinking timer lights).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="guide-pack-strip" aria-label="Offline printable survival pack">
+      <div class="guide-pack-media">
+        <img class="guide-pack-thumb is-phone" src="./assets/preview-bath-card.webp" width="420" height="747" loading="lazy" alt="Japanese room appliance offline phone card from the survival pack">
+        <div class="guide-pack-text">
+          <strong>Offline Printable Survival Pack</strong>
+          <p>Take all 6 printable A4 PDF sheets + 7 offline phone cards to Japan — instant ZIP download</p>
+        </div>
+      </div>
+      <a href="https://buy.stripe.com/8x2bJ3brm15UdXjbqX7AI00" class="btn btn-outline btn-strong-outline action-link guide-pack-cta" target="_blank" rel="noopener noreferrer">Buy offline pack (US$12)</a>
+    </aside>
+
+    <nav class="guide-nav" aria-label="More TabiKit JP guides">
+      <h2>More Japan travel guides</h2>
+      <div class="guide-nav-list">
+        <a href="./index.html?tab=controls">All 4 room controls</a>
+        <a href="./suica-ic-card-guide.html">IC card &amp; Suica finder</a>
+        <a href="./japanese-bath-panel-oidaki.html">Bath panel &amp; oidaki</a>
+        <a href="./japanese-washing-machine-buttons.html">Washer-dryer buttons</a>
+        <a href="./tokyo-to-kyoto-luggage.html">Tokyo to Kyoto luggage</a>
+        <a href="./tokyo-to-kanazawa-luggage.html">Kanazawa luggage rules</a>
+        <a href="./japan-tax-free-refund-2026.html">Nov 2026 tax-free refund</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-group">
+        <a href="./index.html">TabiKit JP</a>
+      </div>
+      <div class="footer-group">
+        <a href="https://oppo2357.github.io/yadoguide-studio/" target="_blank" rel="noopener noreferrer">Hosting guests in Japan? YadoGuide Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="appliances.js"></script>
+  <script>
+    (function () {
+      if (!window.TabiKitAppliances) return;
+      var panelId = 'ac';
+      var panel = window.TabiKitAppliances.APPLIANCE_PANELS[panelId];
+      var stage = document.getElementById('guide-svg-stage');
+      var banner = document.getElementById('guide-verdict-banner');
+      var verdictEl = document.getElementById('guide-verdict-text');
+      var kanjiEl = document.getElementById('guide-kanji');
+      var romajiEl = document.getElementById('guide-romaji');
+      var expEl = document.getElementById('guide-explanation');
+      var hazardBox = document.getElementById('guide-hazard-box');
+      var hazardTitle = document.getElementById('guide-hazard-title');
+      var hazardBody = document.getElementById('guide-hazard-body');
+      var tipEl = document.getElementById('guide-tip');
+
+      stage.innerHTML = window.TabiKitAppliances.renderSvg(panelId, panel.defaultBtn);
+
+      function selectBtn(btnObj) {
+        banner.classList.toggle('is-hazard', Boolean(btnObj.isHazard));
+        verdictEl.textContent = btnObj.verdict;
+        kanjiEl.textContent = btnObj.kanji;
+        romajiEl.textContent = btnObj.romaji;
+        expEl.textContent = btnObj.explanation;
+        if (btnObj.hazardBody) {
+          hazardTitle.textContent = btnObj.hazardTitle || 'Warning';
+          hazardBody.textContent = btnObj.hazardBody;
+          hazardBox.hidden = false;
+        } else {
+          hazardBox.hidden = true;
+        }
+        if (btnObj.tip) {
+          tipEl.textContent = btnObj.tip;
+          tipEl.hidden = false;
+        } else {
+          tipEl.hidden = true;
+        }
+        var svgEl = stage.querySelector('svg');
+        if (!svgEl) return;
+        if (panel.screen) {
+          var l1 = svgEl.querySelector('[data-lcd="1"]');
+          var l2 = svgEl.querySelector('[data-lcd="2"]');
+          if (l1) l1.textContent = btnObj.screen1 || panel.screen.defaultLine1;
+          if (l2) l2.textContent = btnObj.screen2 || panel.screen.defaultLine2;
+        }
+        svgEl.querySelectorAll('.svg-btn').forEach(function (g) {
+          var isSel = g.getAttribute('data-btn-id') === btnObj.id;
+          var isHaz = g.getAttribute('data-hazard') === 'true';
+          g.classList.toggle('is-selected', isSel);
+          g.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          var bg = g.querySelector('.btn-bg');
+          var lbl = g.querySelector('.btn-label');
+          var sub = g.querySelector('.btn-sub');
+          var dot = g.querySelector('[data-hazard-dot="true"]');
+          if (bg) {
+            bg.setAttribute('fill', isSel ? (isHaz ? '#B3261E' : '#16211D') : '#FFFFFF');
+            bg.setAttribute('stroke', isHaz ? '#B3261E' : (isSel ? '#16211D' : '#9AA6A0'));
+            bg.setAttribute('stroke-width', isSel || isHaz ? '1.5' : '1');
+          }
+          if (lbl) lbl.setAttribute('fill', isSel ? '#FFFFFF' : (isHaz ? '#B3261E' : '#16211D'));
+          if (sub) sub.setAttribute('fill', isSel ? '#FFFFFF' : '#4A5852');
+          if (dot) dot.setAttribute('fill', isSel ? '#FFFFFF' : '#B3261E');
+        });
+      }
+
+      stage.querySelectorAll('.svg-btn').forEach(function (g) {
+        var btnObj = panel.buttons.find(function (b) { return b.id === g.getAttribute('data-btn-id'); });
+        if (!btnObj) return;
+        g.addEventListener('click', function () { selectBtn(btnObj); });
+        g.addEventListener('focus', function () { selectBtn(btnObj); });
+        g.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectBtn(btnObj);
+          }
+        });
+      });
+
+      var initBtn = panel.buttons.find(function (b) { return b.id === panel.defaultBtn; }) || panel.buttons[0];
+      selectBtn(initBtn);
+    }());
+  </script>
+</body>
+</html>

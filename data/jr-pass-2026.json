@@ -1,0 +1,70 @@
+{
+  "dataset": "2026-2027 Japan Rail Pass & Regional Pass Reference Fares",
+  "verified_date": "2026-12-29",
+  "currency": "JPY",
+  "tool_urls": {
+    "en": "https://oppo2357.github.io/tabikit-jp/jr-pass-calculator.html",
+    "ko": "https://oppo2357.github.io/tabikit-jp/jr-pass-calculator-ko.html",
+    "zh-Hant": "https://oppo2357.github.io/tabikit-jp/jr-pass-calculator-zh.html"
+  },
+  "sources": [
+    "https://japanrailpass.net/en/",
+    "https://www.westjr.co.jp/global/en/ticket/pass/",
+    "https://www.jreast.co.jp/multi/en/pass/"
+  ],
+  "nationwide_jr_pass_adult": {
+    "overseas_agency_hike_effective_date": "2026-10-01",
+    "ordinary_car": {
+      "7_day": { "official_online_jpy": 50000, "overseas_agency_jpy": 53000, "agency_gap_jpy": 3000 },
+      "14_day": { "official_online_jpy": 80000, "overseas_agency_jpy": 84000, "agency_gap_jpy": 4000 },
+      "21_day": { "official_online_jpy": 100000, "overseas_agency_jpy": 105000, "agency_gap_jpy": 5000 }
+    },
+    "green_car": {
+      "7_day": { "official_online_jpy": 70000, "overseas_agency_jpy": 74000, "agency_gap_jpy": 4000 },
+      "14_day": { "official_online_jpy": 110000, "overseas_agency_jpy": 116000, "agency_gap_jpy": 6000 },
+      "21_day": { "official_online_jpy": 140000, "overseas_agency_jpy": 147000, "agency_gap_jpy": 7000 }
+    },
+    "nozomi_mizuho_rule": "Requires an additional special supplement ticket on Nozomi and Mizuho trains; Hikari, Sakura, and Kodama trains are covered without supplement."
+  },
+  "regional_passes_adult_ordinary": [
+    {
+      "id": "kansai_hiroshima",
+      "name": "JR West Kansai-Hiroshima Area Pass",
+      "consecutive_days": 5,
+      "price_jpy": 17000,
+      "includes_nozomi_mizuho": true,
+      "coverage_summary": "Shin-Osaka to Hiroshima Sanyo Shinkansen (including Nozomi/Mizuho), local JR Kyoto to Shin-Osaka, Nara, Kobe, Himeji, Miyajima ferry, KIX Haruka."
+    },
+    {
+      "id": "kansai_wide",
+      "name": "JR West Kansai Wide Area Pass",
+      "consecutive_days": 5,
+      "price_jpy": 12000,
+      "includes_nozomi_mizuho": true,
+      "coverage_summary": "KIX, Osaka, Kyoto, Nara, Himeji, Okayama (Sanyo Shinkansen Shin-Osaka to Okayama), Kinosaki Onsen, Amanohashidate, Wakayama."
+    },
+    {
+      "id": "hokuriku_arch",
+      "name": "JR East & JR West Hokuriku Arch Pass",
+      "consecutive_days": 7,
+      "price_jpy": 35000,
+      "includes_nozomi_mizuho": false,
+      "coverage_summary": "Tokyo/Narita/Haneda to Nagano, Kanazawa, Tsuruga, Kyoto, Osaka, and KIX via Hokuriku Shinkansen and Thunderbird (does not cover Tokaido Shinkansen)."
+    }
+  ],
+  "reference_one_way_regular_reserved_fares_jpy": [
+    { "id": "tokyo_kyoto", "route": "Tokyo <-> Kyoto (Nozomi)", "fare_jpy": 14170, "approximate": false },
+    { "id": "tokyo_osaka", "route": "Tokyo <-> Shin-Osaka (Nozomi)", "fare_jpy": 14720, "approximate": false },
+    { "id": "tokyo_nagoya", "route": "Tokyo <-> Nagoya (Nozomi)", "fare_jpy": 11300, "approximate": false },
+    { "id": "tokyo_kanazawa", "route": "Tokyo <-> Kanazawa (Hokuriku Shinkansen)", "fare_jpy": 14600, "approximate": false },
+    { "id": "kanazawa_kyoto", "route": "Kanazawa <-> Kyoto (Hokuriku Shinkansen + Thunderbird via Tsuruga)", "fare_jpy": 7720, "approximate": false },
+    { "id": "tokyo_hiroshima", "route": "Tokyo <-> Hiroshima (Nozomi)", "fare_jpy": 19960, "approximate": false },
+    { "id": "kyoto_hiroshima", "route": "Kyoto <-> Hiroshima", "fare_jpy": 11600, "approximate": false },
+    { "id": "osaka_hiroshima", "route": "Shin-Osaka <-> Hiroshima (Nozomi/Mizuho)", "fare_jpy": 10950, "approximate": false },
+    { "id": "tokyo_sendai", "route": "Tokyo <-> Sendai (Hayabusa/Komachi)", "fare_jpy": 11630, "approximate": false },
+    { "id": "tokyo_nagano", "route": "Tokyo <-> Nagano (Hokuriku Shinkansen)", "fare_jpy": 8340, "approximate": false },
+    { "id": "kix_osaka", "route": "Kansai Airport (KIX) <-> Shin-Osaka (Haruka)", "fare_jpy": 2500, "approximate": true },
+    { "id": "nex_oneway", "route": "Narita Airport <-> Tokyo (Narita Express one-way)", "fare_jpy": 3140, "approximate": false },
+    { "id": "nex_roundtrip_foreign", "route": "Narita Airport <-> Tokyo (N'EX Tokyo Round Trip Ticket)", "fare_jpy": 5200, "approximate": false }
+  ]
+}

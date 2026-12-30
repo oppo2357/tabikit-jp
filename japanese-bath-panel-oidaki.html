@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Bath &amp; Water Heater Panel (給湯器): Oidaki &amp; Furo Jido Guide — TabiKit JP</title>
+  <meta name="description" content="Interactive Japanese bathroom water heater panel (給湯器) guide: decode 運転, ふろ自動 (auto bath fill), 追いだき (oidaki empty-tub warning), 給湯温度, and 通話 intercom buttons.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://oppo2357.github.io/tabikit-jp/japanese-bath-panel-oidaki.html">
+  <meta property="og:url" content="https://oppo2357.github.io/tabikit-jp/japanese-bath-panel-oidaki.html">
+  <meta property="og:title" content="Japanese Bath &amp; Water Heater Panel (給湯器): Oidaki &amp; Furo Jido Guide — TabiKit JP">
+  <meta property="og:description" content="Tap any Japanese bath wall panel button to translate it instantly. Avoid the empty-tub 追いだき (oidaki) hazard.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does 追いだき (oidaki) do on a Japanese bath panel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "追いだき (oidaki) reheats water already sitting in the bathtub by circulating it through the boiler and back through the lower tub wall port. Never press it with an empty tub or water below the circulation port, as it can trigger overheating errors or damage the heater."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I fill a Japanese bathtub automatically with ふろ自動?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "First close the bathtub drain plug securely, make sure main power (運転) is ON, and then press ふろ自動 (furo jido). The tub fills automatically to the preset temperature and water level, chimes when ready, and keeps the water warm until you press ふろ自動 again to turn keep-warm off."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my Japanese shower only running cold water?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check the wall-mounted water heater panel (給湯器) in the bathroom or kitchen and make sure the main power button 運転 (unten) is turned ON and a Celsius temperature such as 41℃ is displayed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do the temperature arrows beep and do nothing on the bath panel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When an apartment or house has both a bathroom panel and a kitchen panel, only the panel with 優先 (yusen / Priority) lit can change the tap water temperature. Press 優先 once first, then adjust 給湯温度."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html?tab=controls&amp;appliance=bath" class="brand" aria-label="TabiKit JP home">
+        <span class="brand-mark" aria-hidden="true">TK</span>
+        <span class="brand-name">TabiKit JP</span>
+      </a>
+      <a href="./index.html?tab=controls&amp;appliance=bath" class="btn btn-outline btn-compact">All 4 room panels</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html?tab=controls">TabiKit JP</a>
+      <span aria-hidden="true">/</span>
+      <span>Bath &amp; water heater panel</span>
+    </nav>
+
+    <header class="guide-hero">
+      <h1>Japanese bath &amp; water heater panel (<span lang="ja">給湯器</span>): oidaki &amp; furo jido guide</h1>
+      <p class="guide-lead">Tap any Japanese button on the interactive wall panel below to see what it does before pressing it in your hotel, Airbnb, or ryokan.</p>
+    </header>
+
+    <section class="two-col controls-split" aria-label="Interactive bath panel decoder">
+      <div class="col-input">
+        <p class="diagram-prompt">Tap any Japanese button on the diagram below to see what it does.</p>
+        <div class="svg-stage" id="guide-svg-stage"></div>
+      </div>
+
+      <div class="col-result" id="guide-control-result" aria-live="polite">
+        <div class="verdict-banner is-hazard" id="guide-verdict-banner">
+          <p class="verdict-text" id="guide-verdict-text">Reheats bath water. Never press it with an empty tub.</p>
+        </div>
+        <div class="result-body">
+          <div class="control-term-row">
+            <span class="control-kanji" id="guide-kanji" lang="ja">追いだき</span>
+            <span class="control-romaji" id="guide-romaji">oidaki</span>
+          </div>
+          <p class="reason-text" id="guide-explanation"></p>
+          <div class="hazard-box" id="guide-hazard-box" hidden>
+            <p class="hazard-title" id="guide-hazard-title">Warning</p>
+            <p class="hazard-body" id="guide-hazard-body"></p>
+          </div>
+          <p class="tip-text" id="guide-tip" hidden></p>
+          <div class="result-bottom-bar">
+            <div class="action-bar-row">
+              <a href="./index.html?tab=controls&amp;appliance=bath" class="btn btn-primary action-link">Open full 4-panel room decoder</a>
+            </div>
+            <div class="sources-row">
+              <span class="sources-label">Standard Rinnai / Noritz residential &amp; hotel control markings</span>
+              <span class="verified-date mono">Verified 2026-12-29</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="guide-hazard-block" style="margin-top: 1.5rem;">
+      <h3>Empty-tub hazard: never press <span lang="ja">追いだき</span> (oidaki) on an empty bathtub</h3>
+      <p><span lang="ja">追いだき</span> does not fill the tub—it pumps existing water through the lower wall circulation port to reheat it. Pressing it when the tub is dry or water sits below the port can trigger boiler overheating errors or damage the heater. Always use <span lang="ja">ふろ自動</span> (with the drain plug closed) to fill an empty tub.</p>
+    </div>
+
+    <section class="guide-section">
+      <h2>Complete bath panel Kanji reference (<span lang="ja">給湯器</span>)</h2>
+      <div class="table-scroll">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Japanese label</th>
+              <th>Romaji</th>
+              <th>Meaning &amp; what to watch for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td lang="ja"><strong>運転</strong></td>
+              <td>unten</td>
+              <td>Main hot water power. Must be ON for hot shower and sink water.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>ふろ自動</strong></td>
+              <td>furo jido</td>
+              <td>Auto-fills the tub to target temperature and level, then keeps warm. Put the drain plug in first.</td>
+            </tr>
+            <tr class="is-hazard-row">
+              <td lang="ja"><strong>追いだき</strong></td>
+              <td>oidaki</td>
+              <td>Reheats existing bath water. <strong>Never press with an empty tub</strong> or bath salts.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>給湯温度 ▲▼</strong></td>
+              <td>kyuto ondo</td>
+              <td>Shower and faucet temperature (typically 40–42℃). Press <span lang="ja">優先</span> first if locked.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>ふろ温度 ▲▼</strong></td>
+              <td>furo ondo</td>
+              <td>Automatic bathtub fill temperature (typically 40–42℃).</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>湯量</strong></td>
+              <td>yuryo</td>
+              <td>Target water depth for <span lang="ja">ふろ自動</span> auto-fill.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>たし湯</strong></td>
+              <td>tashiyu</td>
+              <td>Adds about 20 liters of fresh hot water to an already-filled tub.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>ぬるく</strong></td>
+              <td>nuruku</td>
+              <td>Adds cold water to cool down a bath that is too hot.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>優先</strong></td>
+              <td>yusen</td>
+              <td>Gives this wall panel priority over the kitchen panel to change water temperature.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>通話 / 呼出</strong></td>
+              <td>tsuwa / yobidashi</td>
+              <td>Intercom / chime to the kitchen panel inside the apartment. Does NOT call hotel reception or emergency services.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="guide-pack-strip" aria-label="Offline printable survival pack">
+      <div class="guide-pack-media">
+        <img class="guide-pack-thumb is-phone" src="./assets/preview-bath-card.webp" width="420" height="747" loading="lazy" alt="Japanese bath and water heater panel offline phone card from the survival pack">
+        <div class="guide-pack-text">
+          <strong>Offline Printable Survival Pack</strong>
+          <p>Take all 6 printable A4 PDF sheets + 7 offline phone cards to Japan — instant ZIP download</p>
+        </div>
+      </div>
+      <a href="https://buy.stripe.com/8x2bJ3brm15UdXjbqX7AI00" class="btn btn-outline btn-strong-outline action-link guide-pack-cta" target="_blank" rel="noopener noreferrer">Buy offline pack (US$12)</a>
+    </aside>
+
+    <nav class="guide-nav" aria-label="More TabiKit JP guides">
+      <h2>More Japan travel guides</h2>
+      <div class="guide-nav-list">
+        <a href="./index.html?tab=controls">All 4 room controls</a>
+        <a href="./suica-ic-card-guide.html">IC card &amp; Suica finder</a>
+        <a href="./japanese-air-conditioner-remote.html">AC remote guide</a>
+        <a href="./japanese-washing-machine-buttons.html">Washer-dryer buttons</a>
+        <a href="./tokyo-to-kyoto-luggage.html">Tokyo to Kyoto luggage</a>
+        <a href="./tokyo-to-kanazawa-luggage.html">Kanazawa luggage rules</a>
+        <a href="./japan-tax-free-refund-2026.html">Nov 2026 tax-free refund</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-group">
+        <a href="./index.html">TabiKit JP</a>
+      </div>
+      <div class="footer-group">
+        <a href="https://oppo2357.github.io/yadoguide-studio/" target="_blank" rel="noopener noreferrer">Hosting guests in Japan? YadoGuide Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="appliances.js"></script>
+  <script>
+    (function () {
+      if (!window.TabiKitAppliances) return;
+      var panelId = 'bath';
+      var panel = window.TabiKitAppliances.APPLIANCE_PANELS[panelId];
+      var stage = document.getElementById('guide-svg-stage');
+      var banner = document.getElementById('guide-verdict-banner');
+      var verdictEl = document.getElementById('guide-verdict-text');
+      var kanjiEl = document.getElementById('guide-kanji');
+      var romajiEl = document.getElementById('guide-romaji');
+      var expEl = document.getElementById('guide-explanation');
+      var hazardBox = document.getElementById('guide-hazard-box');
+      var hazardTitle = document.getElementById('guide-hazard-title');
+      var hazardBody = document.getElementById('guide-hazard-body');
+      var tipEl = document.getElementById('guide-tip');
+
+      stage.innerHTML = window.TabiKitAppliances.renderSvg(panelId, panel.defaultBtn);
+
+      function selectBtn(btnObj) {
+        banner.classList.toggle('is-hazard', Boolean(btnObj.isHazard));
+        verdictEl.textContent = btnObj.verdict;
+        kanjiEl.textContent = btnObj.kanji;
+        romajiEl.textContent = btnObj.romaji;
+        expEl.textContent = btnObj.explanation;
+        if (btnObj.hazardBody) {
+          hazardTitle.textContent = btnObj.hazardTitle || 'Warning';
+          hazardBody.textContent = btnObj.hazardBody;
+          hazardBox.hidden = false;
+        } else {
+          hazardBox.hidden = true;
+        }
+        if (btnObj.tip) {
+          tipEl.textContent = btnObj.tip;
+          tipEl.hidden = false;
+        } else {
+          tipEl.hidden = true;
+        }
+        var svgEl = stage.querySelector('svg');
+        if (!svgEl) return;
+        if (panel.screen) {
+          var l1 = svgEl.querySelector('[data-lcd="1"]');
+          var l2 = svgEl.querySelector('[data-lcd="2"]');
+          if (l1) l1.textContent = btnObj.screen1 || panel.screen.defaultLine1;
+          if (l2) l2.textContent = btnObj.screen2 || panel.screen.defaultLine2;
+        }
+        svgEl.querySelectorAll('.svg-btn').forEach(function (g) {
+          var isSel = g.getAttribute('data-btn-id') === btnObj.id;
+          var isHaz = g.getAttribute('data-hazard') === 'true';
+          g.classList.toggle('is-selected', isSel);
+          g.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          var bg = g.querySelector('.btn-bg');
+          var lbl = g.querySelector('.btn-label');
+          var sub = g.querySelector('.btn-sub');
+          var dot = g.querySelector('[data-hazard-dot="true"]');
+          if (bg) {
+            bg.setAttribute('fill', isSel ? (isHaz ? '#B3261E' : '#16211D') : '#FFFFFF');
+            bg.setAttribute('stroke', isHaz ? '#B3261E' : (isSel ? '#16211D' : '#9AA6A0'));
+            bg.setAttribute('stroke-width', isSel || isHaz ? '1.5' : '1');
+          }
+          if (lbl) lbl.setAttribute('fill', isSel ? '#FFFFFF' : (isHaz ? '#B3261E' : '#16211D'));
+          if (sub) sub.setAttribute('fill', isSel ? '#FFFFFF' : '#4A5852');
+          if (dot) dot.setAttribute('fill', isSel ? '#FFFFFF' : '#B3261E');
+        });
+      }
+
+      stage.querySelectorAll('.svg-btn').forEach(function (g) {
+        var btnObj = panel.buttons.find(function (b) { return b.id === g.getAttribute('data-btn-id'); });
+        if (!btnObj) return;
+        g.addEventListener('click', function () { selectBtn(btnObj); });
+        g.addEventListener('focus', function () { selectBtn(btnObj); });
+        g.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectBtn(btnObj);
+          }
+        });
+      });
+
+      var initBtn = panel.buttons.find(function (b) { return b.id === panel.defaultBtn; }) || panel.buttons[0];
+      selectBtn(initBtn);
+    }());
+  </script>
+</body>
+</html>

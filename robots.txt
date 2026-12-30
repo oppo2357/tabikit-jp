@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Sitemap: https://oppo2357.github.io/tabikit-jp/sitemap.xml

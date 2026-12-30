@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Washing Machine &amp; Dryer (洗濯乾燥機) Buttons Guide: Auto-Detergent &amp; Drying Traps — TabiKit JP</title>
+  <meta name="description" content="Interactive Japanese washer-dryer (洗濯乾燥機) button guide: 洗濯 (Wash), 洗乾 (Wash + Dry half-capacity trap), 乾燥 (Dry), 洗剤自動投入 (auto-detergent trap), 予約 finish timer, and 槽洗浄 warning.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://oppo2357.github.io/tabikit-jp/japanese-washing-machine-buttons.html">
+  <meta property="og:url" content="https://oppo2357.github.io/tabikit-jp/japanese-washing-machine-buttons.html">
+  <meta property="og:title" content="Japanese Washing Machine &amp; Dryer (洗濯乾燥機) Buttons Guide: Auto-Detergent &amp; Drying Traps — TabiKit JP">
+  <meta property="og:description" content="Tap any Japanese washer-dryer button to decode Wash, Wash+Dry, Auto-Detergent, Child Lock, and Tub Clean traps.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does 洗剤自動投入 mean on a Japanese washing machine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "洗剤自動投入 (senzai jido tonyu) means Automatic Detergent Dispenser. When this indicator is lit, the machine doses liquid detergent and softener automatically from internal tanks. Do not add extra detergent or pods to the drum, or excess suds can cause foam errors or leaks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are my clothes still damp after running 洗乾 (Wash + Dry) in Japan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Japanese combo washer-dryers hold only about half as much for drying as for washing (for example, 10 kg wash vs 5–6 kg dry). Fill the drum only half full when running 洗乾, and clean the top lint filter (乾燥フィルター) first."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does 槽洗浄 mean on a Japanese washer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "槽洗浄 (so senjo) is the empty-drum self-clean maintenance cycle, which can run 3 to 11 hours. Never put clothes inside when selecting 槽洗浄."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does 予約 (yoyaku) do on a Japanese washing machine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "予約 sets the FINISH time in hours from now (not start delay). If your machine sits idle after pressing スタート, check whether 予約 is lit and power the machine off and back on to clear it."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html?tab=controls&amp;appliance=washer" class="brand" aria-label="TabiKit JP home">
+        <span class="brand-mark" aria-hidden="true">TK</span>
+        <span class="brand-name">TabiKit JP</span>
+      </a>
+      <a href="./index.html?tab=controls&amp;appliance=washer" class="btn btn-outline btn-compact">All 4 room panels</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html?tab=controls">TabiKit JP</a>
+      <span aria-hidden="true">/</span>
+      <span>Washer-dryer buttons</span>
+    </nav>
+
+    <header class="guide-hero">
+      <h1>Japanese washing machine &amp; dryer (<span lang="ja">洗濯乾燥機</span>) buttons guide</h1>
+      <p class="guide-lead">Tap any button on the interactive washer-dryer panel below to translate wash modes and avoid the three costly laundry traps in Japanese hotels and apartments.</p>
+    </header>
+
+    <section class="two-col controls-split" aria-label="Interactive washer-dryer panel decoder">
+      <div class="col-input">
+        <p class="diagram-prompt">Tap any Japanese button on the diagram below to see what it does.</p>
+        <div class="svg-stage" id="guide-svg-stage"></div>
+      </div>
+
+      <div class="col-result" id="guide-control-result" aria-live="polite">
+        <div class="verdict-banner is-hazard" id="guide-verdict-banner">
+          <p class="verdict-text" id="guide-verdict-text">Auto-detergent active. Do not add extra soap if lit.</p>
+        </div>
+        <div class="result-body">
+          <div class="control-term-row">
+            <span class="control-kanji" id="guide-kanji" lang="ja">洗剤自動投入</span>
+            <span class="control-romaji" id="guide-romaji">senzai jido tonyu</span>
+          </div>
+          <p class="reason-text" id="guide-explanation"></p>
+          <div class="hazard-box" id="guide-hazard-box" hidden>
+            <p class="hazard-title" id="guide-hazard-title">Warning</p>
+            <p class="hazard-body" id="guide-hazard-body"></p>
+          </div>
+          <p class="tip-text" id="guide-tip" hidden></p>
+          <div class="result-bottom-bar">
+            <div class="action-bar-row">
+              <a href="./index.html?tab=controls&amp;appliance=washer" class="btn btn-primary action-link">Open full 4-panel room decoder</a>
+            </div>
+            <div class="sources-row">
+              <span class="sources-label">Standard Panasonic / Hitachi / Sharp drum washer markings</span>
+              <span class="verified-date mono">Verified 2026-12-29</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="guide-hazard-block" style="margin-top: 1.5rem;">
+      <h3>Three traps to avoid on Japanese combo washer-dryers</h3>
+      <p><strong>1. <span lang="ja">洗剤自動投入</span> (Auto-detergent):</strong> If lit, do not add detergent or pods—double dosing triggers foam errors and endless rinses. <strong>2. <span lang="ja">洗乾</span> (Wash + Dry):</strong> Drying capacity is half of wash capacity (load only half full). <strong>3. <span lang="ja">槽洗浄</span> (Tub Clean):</strong> Maintenance cycle for an empty drum only—never wash clothes on it.</p>
+    </div>
+
+    <section class="guide-section">
+      <h2>Complete washer-dryer Kanji table (<span lang="ja">洗濯乾燥機</span>)</h2>
+      <div class="table-scroll">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Japanese label</th>
+              <th>Romaji</th>
+              <th>Meaning &amp; trap check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td lang="ja"><strong>電源 切/入</strong></td>
+              <td>dengen kiri / iri</td>
+              <td>Power Off / On. Press <span lang="ja">入</span> to wake the panel before picking a mode.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>スタート / 一時停止</strong></td>
+              <td>sutato / ichiji teishi</td>
+              <td>Start / Pause. Door stays locked until spin stops and water drains.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>洗濯</strong></td>
+              <td>sentaku</td>
+              <td>Wash and spin only (no heated drying; cold tap water by default).</td>
+            </tr>
+            <tr class="is-hazard-row">
+              <td lang="ja"><strong>洗乾 (洗濯乾燥)</strong></td>
+              <td>senkan</td>
+              <td>Wash + Dry continuous cycle (2.5–4 hrs). <strong>Load half full only</strong> so clothes actually dry.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>乾燥</strong></td>
+              <td>kanso</td>
+              <td>Dry only for already-spun clothes. Clean the top lint filter (<span lang="ja">乾燥フィルター</span>) first.</td>
+            </tr>
+            <tr class="is-hazard-row">
+              <td lang="ja"><strong>洗剤自動投入</strong></td>
+              <td>senzai jido tonyu</td>
+              <td>Auto-detergent dispenser. <strong>Do not add extra soap or pods when lit.</strong></td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>コース</strong></td>
+              <td>kosu</td>
+              <td>Course: <span lang="ja">標準 / おまかせ</span> Standard, <span lang="ja">おいそぎ</span> Quick, <span lang="ja">おしゃれ着</span> Delicates.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>予約</strong></td>
+              <td>yoyaku</td>
+              <td>Finish timer in hours from now (NOT start delay). Power cycle to clear if set accidentally.</td>
+            </tr>
+            <tr>
+              <td lang="ja"><strong>チャイルドロック</strong></td>
+              <td>chairudo rokku</td>
+              <td>Child lock for door and buttons (usually hold 3–5 seconds to toggle).</td>
+            </tr>
+            <tr class="is-hazard-row">
+              <td lang="ja"><strong>槽洗浄</strong></td>
+              <td>so senjo</td>
+              <td>Empty-drum tub cleaning cycle (3–11 hours). <strong>Do not put clothes inside.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="guide-pack-strip" aria-label="Offline printable survival pack">
+      <div class="guide-pack-media">
+        <img class="guide-pack-thumb is-phone" src="./assets/preview-bath-card.webp" width="420" height="747" loading="lazy" alt="Japanese room appliance offline phone card from the survival pack">
+        <div class="guide-pack-text">
+          <strong>Offline Printable Survival Pack</strong>
+          <p>Take all 6 printable A4 PDF sheets + 7 offline phone cards to Japan — instant ZIP download</p>
+        </div>
+      </div>
+      <a href="https://buy.stripe.com/8x2bJ3brm15UdXjbqX7AI00" class="btn btn-outline btn-strong-outline action-link guide-pack-cta" target="_blank" rel="noopener noreferrer">Buy offline pack (US$12)</a>
+    </aside>
+
+    <nav class="guide-nav" aria-label="More TabiKit JP guides">
+      <h2>More Japan travel guides</h2>
+      <div class="guide-nav-list">
+        <a href="./index.html?tab=controls">All 4 room controls</a>
+        <a href="./suica-ic-card-guide.html">IC card &amp; Suica finder</a>
+        <a href="./japanese-bath-panel-oidaki.html">Bath panel &amp; oidaki</a>
+        <a href="./japanese-air-conditioner-remote.html">AC remote guide</a>
+        <a href="./tokyo-to-kyoto-luggage.html">Tokyo to Kyoto luggage</a>
+        <a href="./tokyo-to-kanazawa-luggage.html">Kanazawa luggage rules</a>
+        <a href="./japan-tax-free-refund-2026.html">Nov 2026 tax-free refund</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-group">
+        <a href="./index.html">TabiKit JP</a>
+      </div>
+      <div class="footer-group">
+        <a href="https://oppo2357.github.io/yadoguide-studio/" target="_blank" rel="noopener noreferrer">Hosting guests in Japan? YadoGuide Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="appliances.js"></script>
+  <script>
+    (function () {
+      if (!window.TabiKitAppliances) return;
+      var panelId = 'washer';
+      var panel = window.TabiKitAppliances.APPLIANCE_PANELS[panelId];
+      var stage = document.getElementById('guide-svg-stage');
+      var banner = document.getElementById('guide-verdict-banner');
+      var verdictEl = document.getElementById('guide-verdict-text');
+      var kanjiEl = document.getElementById('guide-kanji');
+      var romajiEl = document.getElementById('guide-romaji');
+      var expEl = document.getElementById('guide-explanation');
+      var hazardBox = document.getElementById('guide-hazard-box');
+      var hazardTitle = document.getElementById('guide-hazard-title');
+      var hazardBody = document.getElementById('guide-hazard-body');
+      var tipEl = document.getElementById('guide-tip');
+
+      stage.innerHTML = window.TabiKitAppliances.renderSvg(panelId, panel.defaultBtn);
+
+      function selectBtn(btnObj) {
+        banner.classList.toggle('is-hazard', Boolean(btnObj.isHazard));
+        verdictEl.textContent = btnObj.verdict;
+        kanjiEl.textContent = btnObj.kanji;
+        romajiEl.textContent = btnObj.romaji;
+        expEl.textContent = btnObj.explanation;
+        if (btnObj.hazardBody) {
+          hazardTitle.textContent = btnObj.hazardTitle || 'Warning';
+          hazardBody.textContent = btnObj.hazardBody;
+          hazardBox.hidden = false;
+        } else {
+          hazardBox.hidden = true;
+        }
+        if (btnObj.tip) {
+          tipEl.textContent = btnObj.tip;
+          tipEl.hidden = false;
+        } else {
+          tipEl.hidden = true;
+        }
+        var svgEl = stage.querySelector('svg');
+        if (!svgEl) return;
+        if (panel.screen) {
+          var l1 = svgEl.querySelector('[data-lcd="1"]');
+          var l2 = svgEl.querySelector('[data-lcd="2"]');
+          if (l1) l1.textContent = btnObj.screen1 || panel.screen.defaultLine1;
+          if (l2) l2.textContent = btnObj.screen2 || panel.screen.defaultLine2;
+        }
+        svgEl.querySelectorAll('.svg-btn').forEach(function (g) {
+          var isSel = g.getAttribute('data-btn-id') === btnObj.id;
+          var isHaz = g.getAttribute('data-hazard') === 'true';
+          g.classList.toggle('is-selected', isSel);
+          g.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          var bg = g.querySelector('.btn-bg');
+          var lbl = g.querySelector('.btn-label');
+          var sub = g.querySelector('.btn-sub');
+          var dot = g.querySelector('[data-hazard-dot="true"]');
+          if (bg) {
+            bg.setAttribute('fill', isSel ? (isHaz ? '#B3261E' : '#16211D') : '#FFFFFF');
+            bg.setAttribute('stroke', isHaz ? '#B3261E' : (isSel ? '#16211D' : '#9AA6A0'));
+            bg.setAttribute('stroke-width', isSel || isHaz ? '1.5' : '1');
+          }
+          if (lbl) lbl.setAttribute('fill', isSel ? '#FFFFFF' : (isHaz ? '#B3261E' : '#16211D'));
+          if (sub) sub.setAttribute('fill', isSel ? '#FFFFFF' : '#4A5852');
+          if (dot) dot.setAttribute('fill', isSel ? '#FFFFFF' : '#B3261E');
+        });
+      }
+
+      stage.querySelectorAll('.svg-btn').forEach(function (g) {
+        var btnObj = panel.buttons.find(function (b) { return b.id === g.getAttribute('data-btn-id'); });
+        if (!btnObj) return;
+        g.addEventListener('click', function () { selectBtn(btnObj); });
+        g.addEventListener('focus', function () { selectBtn(btnObj); });
+        g.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectBtn(btnObj);
+          }
+        });
+      });
+
+      var initBtn = panel.buttons.find(function (b) { return b.id === panel.defaultBtn; }) || panel.buttons[0];
+      selectBtn(initBtn);
+    }());
+  </script>
+</body>
+</html>

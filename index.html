@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabiKit JP — Luggage, tax refunds and room controls in Japan</title>
+  <meta name="description" content="Check Shinkansen oversized baggage rules and Yamato TA-Q-BIN fares, estimate your November 2026 Japan tax-free refund, and decode Japanese AC, bath, washer, and Washlet buttons. Free, works offline.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://oppo2357.github.io/tabikit-jp/">
+  <meta property="og:url" content="https://oppo2357.github.io/tabikit-jp/">
+  <meta property="og:title" content="TabiKit JP — Luggage, tax refunds and room controls in Japan">
+  <meta property="og:description" content="Check your suitcase for Shinkansen and TA-Q-BIN, calculate your Japan tax-free refund under the Nov 1, 2026 rules, or look up Japanese room appliance buttons.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TabiKit JP — Luggage, tax refunds and room controls in Japan">
+  <meta name="twitter:description" content="Shinkansen baggage rules, Yamato TA-Q-BIN fares, Nov 2026 Japan tax-free refund estimator, and interactive Japanese appliance decoder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need an oversized baggage reservation on the Shinkansen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On the Tokaido, Sanyo, Kyushu, and Nishi-Kyushu Shinkansen, suitcases with total dimensions (length + width + height) over 160 cm up to 250 cm require a seat with an oversized baggage area. Booking ahead is free; boarding without a booking incurs a ¥1,000 fee. Bags up to 160 cm need no reservation. On JR East lines (Tohoku, Joetsu, Hokuriku, Akita, Yamagata) and JR West Hokuriku Shinkansen + Thunderbird, no oversized baggage reservation is required up to 250 cm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maximum luggage size for Yamato TA-Q-BIN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard Yamato Transport TA-Q-BIN accepts bags up to Size 200 (maximum 200 cm total length + width + height, and maximum 30 kg). Yamato charges by the larger of the dimension class or weight class. Bags over 200 cm up to 250 cm can board the Shinkansen with an oversized reservation on Tokaido/Sanyo/Kyushu lines, but cannot be shipped via standard TA-Q-BIN."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Japan's November 1, 2026 tax-free refund system work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Since November 1, 2026, travelers pay the full tax-included price in the store on purchases of at least ¥5,000 before tax per store per day. General goods and consumables are combined under one ¥5,000 minimum, and the ¥500,000 consumables cap and sealed plastic bags were abolished. You must carry the items out of Japan within 90 days and complete customs export verification before checking in your suitcases at the airport to receive your refund."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does 追いだき mean on a Japanese bath control panel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "追いだき (oidaki) reheats water already sitting in the bathtub through a circulation pipe. Never press it when the tub is empty or when water is below the circulation port, as it can trigger overheating errors or damage the water heater."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to calculator</a>
+
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="?tab=luggage" class="brand" aria-label="TabiKit JP home">
+        <span class="brand-mark" aria-hidden="true">TK</span>
+        <span class="brand-name">TabiKit JP</span>
+      </a>
+      <button type="button" class="btn btn-outline btn-compact" id="header-print-btn">
+        Print offline sheet
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell">
+    <section class="hero no-print" aria-labelledby="page-title">
+      <h1 id="page-title">Luggage, tax refunds and room controls in Japan</h1>
+      <p class="hero-sub">Check your suitcase, estimate your refund, or look up a button. Free, no sign-up.</p>
+
+      <nav class="tab-bar" role="tablist" aria-label="Travel tools">
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-luggage"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-luggage"
+          data-tab="luggage"
+        >
+          <span class="tab-title">Luggage</span>
+          <span class="tab-hint">Shinkansen &amp; TA-Q-BIN</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-tax"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-tax"
+          data-tab="tax"
+          tabindex="-1"
+        >
+          <span class="tab-title">Tax refund</span>
+          <span class="tab-hint">Nov 2026 rules</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-controls"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-controls"
+          data-tab="controls"
+          tabindex="-1"
+        >
+          <span class="tab-title">Room controls</span>
+          <span class="tab-hint">AC, bath &amp; washer</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- TOOL 1: LUGGAGE -->
+    <section
+      id="panel-luggage"
+      class="tool-panel no-print"
+      role="tabpanel"
+      aria-labelledby="tab-luggage"
+    >
+      <div class="two-col">
+        <div class="col-input">
+          <h2 class="section-title">Can I take this suitcase on the Shinkansen?</h2>
+
+          <form id="luggage-form" class="calc-form" novalidate>
+            <div class="field-group" role="group" aria-labelledby="preset-group-label">
+              <span class="group-legend" id="preset-group-label">Quick suitcase size</span>
+              <div class="preset-grid" id="bag-presets">
+                <button type="button" class="preset-btn" data-bag-preset="carryon" data-l="55" data-w="40" data-h="20" data-wt="10" aria-pressed="false">
+                  <span class="preset-name">Carry-on</span>
+                  <span class="preset-meta mono">115 cm</span>
+                </button>
+                <button type="button" class="preset-btn" data-bag-preset="medium" data-l="68" data-w="46" data-h="26" data-wt="15" aria-pressed="false">
+                  <span class="preset-name">Medium</span>
+                  <span class="preset-meta mono">140 cm</span>
+                </button>
+                <button type="button" class="preset-btn is-active" data-bag-preset="large" data-l="75" data-w="50" data-h="30" data-wt="18" aria-pressed="true">
+                  <span class="preset-name">Large</span>
+                  <span class="preset-meta mono">155 cm</span>
+                </button>
+                <button type="button" class="preset-btn" data-bag-preset="oversized" data-l="82" data-w="56" data-h="37" data-wt="22" aria-pressed="false">
+                  <span class="preset-name">Oversized</span>
+                  <span class="preset-meta mono">175 cm</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group" role="group" aria-labelledby="dim-group-label">
+              <div class="group-header">
+                <span class="group-legend" id="dim-group-label">Suitcase dimensions</span>
+                <div class="segmented" role="group" aria-label="Dimension unit">
+                  <button type="button" class="seg-btn is-active" id="unit-cm" data-dim-unit="cm" aria-pressed="true">cm</button>
+                  <button type="button" class="seg-btn" id="unit-in" data-dim-unit="in" aria-pressed="false">in</button>
+                </div>
+              </div>
+              <p class="field-helper" id="dim-helper">Add height, width and depth. Include wheels and handles.</p>
+              <div class="dim-grid">
+                <div class="field">
+                  <label for="bag-length">Height (<span data-dim-unit-label>cm</span>)</label>
+                  <input type="number" id="bag-length" name="l" inputmode="decimal" min="1" max="400" step="any" value="75" aria-describedby="dim-helper" required>
+                </div>
+                <div class="field">
+                  <label for="bag-width">Width (<span data-dim-unit-label>cm</span>)</label>
+                  <input type="number" id="bag-width" name="w" inputmode="decimal" min="1" max="400" step="any" value="50" aria-describedby="dim-helper" required>
+                </div>
+                <div class="field">
+                  <label for="bag-height">Depth (<span data-dim-unit-label>cm</span>)</label>
+                  <input type="number" id="bag-height" name="h" inputmode="decimal" min="1" max="400" step="any" value="30" aria-describedby="dim-helper" required>
+                </div>
+              </div>
+              <p class="field-error" id="dim-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field-row-split aligned-row">
+              <div class="field">
+                <div class="field-head">
+                  <label for="bag-weight">Weight <span class="opt-label">(optional)</span></label>
+                  <div class="segmented segmented-sm" role="group" aria-label="Weight unit">
+                    <button type="button" class="seg-btn is-active" id="unit-kg" data-wt-unit="kg" aria-pressed="true">kg</button>
+                    <button type="button" class="seg-btn" id="unit-lb" data-wt-unit="lb" aria-pressed="false">lb</button>
+                  </div>
+                </div>
+                <input type="number" id="bag-weight" name="wt" inputmode="decimal" min="0" max="200" step="any" value="18" placeholder="Leave blank if unknown">
+                <p class="field-error" id="weight-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="travel-date">Travel date</label>
+                </div>
+                <input type="date" id="travel-date" name="date">
+              </div>
+            </div>
+
+            <div class="field-row-split">
+              <div class="field">
+                <label for="origin-city">From</label>
+                <select id="origin-city" name="from">
+                  <option value="tokyo">Tokyo (Kanto)</option>
+                  <option value="hakone">Hakone / Yokohama (Kanto)</option>
+                  <option value="nagano">Nagano (Shinetsu)</option>
+                  <option value="sendai">Sendai (Tohoku)</option>
+                  <option value="nagoya">Nagoya (Chubu)</option>
+                  <option value="kanazawa">Kanazawa (Hokuriku)</option>
+                  <option value="kansai">Kyoto / Osaka (Kansai)</option>
+                  <option value="hiroshima">Hiroshima (Chugoku)</option>
+                  <option value="fukuoka">Fukuoka (Kyushu)</option>
+                  <option value="sapporo">Sapporo (Hokkaido)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="dest-city">To</label>
+                <select id="dest-city" name="to">
+                  <option value="tokyo">Tokyo (Kanto)</option>
+                  <option value="hakone">Hakone / Yokohama (Kanto)</option>
+                  <option value="nagano">Nagano (Shinetsu)</option>
+                  <option value="sendai">Sendai (Tohoku)</option>
+                  <option value="nagoya">Nagoya (Chubu)</option>
+                  <option value="kanazawa">Kanazawa (Hokuriku)</option>
+                  <option value="kansai" selected>Kyoto / Osaka (Kansai)</option>
+                  <option value="hiroshima">Hiroshima (Chugoku)</option>
+                  <option value="fukuoka">Fukuoka (Kyushu)</option>
+                  <option value="sapporo">Sapporo (Hokkaido)</option>
+                </select>
+              </div>
+            </div>
+
+            <details class="advanced-toggle" id="line-details">
+              <summary>
+                <span>Train line: <strong id="detected-line-summary">Auto-detect (Tokaido / Sanyo / Kyushu)</strong></span>
+                <span class="summary-action">Change</span>
+              </summary>
+              <div class="advanced-body">
+                <div class="field">
+                  <label for="shinkansen-line">Override Shinkansen line</label>
+                  <select id="shinkansen-line" name="line">
+                    <option value="auto">Auto-detect from route</option>
+                    <option value="tokaido_sanyo_kyushu">Tokaido / Sanyo / Kyushu / Nishi-Kyushu</option>
+                    <option value="jr_east">JR East (Tohoku / Joetsu / Hokuriku / Akita / Yamagata)</option>
+                    <option value="jr_west_hokuriku">JR West (Hokuriku Shinkansen + Thunderbird)</option>
+                    <option value="non_shinkansen">No Shinkansen (flight / local train / bus)</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <p class="live-note">Updates automatically</p>
+          </form>
+        </div>
+
+        <div class="col-result" id="luggage-result" aria-live="polite" tabindex="-1">
+          <div class="verdict-banner" id="luggage-verdict-banner">
+            <p class="verdict-text" id="luggage-verdict-text">No baggage reservation needed.</p>
+          </div>
+
+          <div class="result-body">
+            <!-- Visual Size Scale Bar -->
+            <div class="size-scale-wrap" id="size-scale-wrap">
+              <div class="scale-pin-track">
+                <div class="scale-pin" id="scale-pin" style="left: 55.36%;">
+                  <span class="scale-pin-label" id="scale-pin-label">Your bag: <span class="mono" id="metric-total-cm">155 cm</span></span>
+                </div>
+              </div>
+              <div class="scale-bar" aria-hidden="true">
+                <span class="scale-seg scale-seg-free"></span>
+                <span class="scale-seg scale-seg-taqbin"></span>
+                <span class="scale-seg scale-seg-rail"></span>
+                <span class="scale-seg scale-seg-over"></span>
+                <span class="scale-marker-line" id="scale-marker-line" style="left: 55.36%;"></span>
+              </div>
+              <div class="scale-ticks" aria-hidden="true">
+                <span class="scale-tick mono" style="left: 0%;">0</span>
+                <span class="scale-tick mono" style="left: 57.14%;">160</span>
+                <span class="scale-tick mono" style="left: 71.43%;">200</span>
+                <span class="scale-tick mono" style="left: 89.29%;">250</span>
+              </div>
+              <div class="scale-legend">
+                <span><strong class="mono">≤160 cm</strong> Free</span>
+                <span><strong class="mono">≤200 cm</strong> TA-Q-BIN max</span>
+                <span><strong class="mono">≤250 cm</strong> Shinkansen max</span>
+                <span class="scale-weight-pill" id="scale-weight-readout">Weight: <strong class="mono" id="metric-weight">18 kg</strong></span>
+              </div>
+            </div>
+
+            <!-- Side-by-Side 2-Option Comparison -->
+            <div class="compare-grid">
+              <div class="compare-col">
+                <div class="compare-head">
+                  <h3 class="block-title">Take on Shinkansen</h3>
+                  <span class="corridor-note" id="metric-corridor">Tokaido / Sanyo / Kyushu</span>
+                </div>
+                <p class="compare-status" id="shinkansen-status-title">No reservation needed</p>
+                <p class="reason-text" id="luggage-reason"></p>
+              </div>
+
+              <div class="compare-col compare-col-yamato" id="yamato-block">
+                <div class="compare-head">
+                  <h3 class="block-title">Ship ahead (Yamato)</h3>
+                  <span class="mono size-tag" id="yamato-size-tag">Size 160</span>
+                </div>
+                <p class="yamato-fare" id="yamato-fare"></p>
+                <p class="yamato-dropoff" id="yamato-dropoff-date"></p>
+                <p class="yamato-detail" id="yamato-detail"></p>
+                <p class="hazard-note" id="yamato-warning" hidden></p>
+                <label class="checkbox-row checkbox-compact" for="yamato-dropoff" id="yamato-dropoff-wrap">
+                  <input type="checkbox" id="yamato-dropoff" name="dropoff">
+                  <span>Drop off at Yamato / convenience store (<span class="mono">-¥100</span>)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Compact Bottom Bar -->
+            <div class="result-bottom-bar">
+              <div class="action-bar-row">
+                <a href="https://smart-ex.jp/en/index.php" class="btn btn-primary action-link" id="luggage-cta-link" target="_blank" rel="noopener noreferrer">
+                  Reserve Shinkansen tickets online
+                </a>
+                <button type="button" class="btn btn-outline copy-link-btn" data-copy-target="luggage">
+                  Copy link to this result
+                </button>
+              </div>
+              <p class="disclosure-text" id="luggage-disclosure">Official JR SmartEX page. No commission.</p>
+              <p class="fine-note" id="yamato-fx-note"></p>
+              <div class="sources-row">
+                <span class="sources-label">Official sources:</span>
+                <a href="https://global.jr-central.co.jp/en/info/oversized-baggage/" target="_blank" rel="noopener noreferrer">JR Central</a>
+                <a href="https://www.jreast.co.jp/multi/en/" target="_blank" rel="noopener noreferrer">JR East</a>
+                <a href="https://www.kuronekoyamato.co.jp/ytc/search/estimate/kanto.html" target="_blank" rel="noopener noreferrer">Yamato Transport (JA)</a>
+                <span class="verified-date mono">Verified 2026-12-29</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: TAX REFUND -->
+    <section
+      id="panel-tax"
+      class="tool-panel no-print"
+      role="tabpanel"
+      aria-labelledby="tab-tax"
+      hidden
+    >
+      <div class="two-col">
+        <div class="col-input">
+          <h2 class="section-title">How much tax will I get back?</h2>
+          <p class="section-intro">Since November 1, 2026, you pay the full price in the store. Customs confirms your goods when you leave Japan. The store or its refund company then pays you.</p>
+
+          <form id="tax-form" class="calc-form" novalidate>
+            <fieldset class="field-group">
+              <legend class="group-legend">Price entered</legend>
+              <div class="segmented segmented-full" role="group" aria-label="Price input mode">
+                <button type="button" class="seg-btn is-active" id="tax-mode-incl" data-tax-mode="incl" aria-pressed="true">Tax-included receipt total</button>
+                <button type="button" class="seg-btn" id="tax-mode-excl" data-tax-mode="excl" aria-pressed="false">Before-tax subtotal</button>
+              </div>
+            </fieldset>
+
+            <div class="field-group" role="group" aria-labelledby="tax-preset-label">
+              <span class="group-legend" id="tax-preset-label">Quick purchase total</span>
+              <div class="preset-grid" id="tax-presets">
+                <button type="button" class="preset-btn mono" data-tax-preset="5500" aria-pressed="false">¥5,500</button>
+                <button type="button" class="preset-btn mono" data-tax-preset="15000" aria-pressed="false">¥15,000</button>
+                <button type="button" class="preset-btn mono" data-tax-preset="50000" aria-pressed="false">¥50,000</button>
+                <button type="button" class="preset-btn mono" data-tax-preset="100000" aria-pressed="false">¥100,000</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tax-amount">Purchase amount (JPY)</label>
+              <input type="number" id="tax-amount" name="amount" inputmode="numeric" min="0" step="1" value="22000" required>
+              <p class="field-error" id="tax-error" role="alert" hidden></p>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="group-legend">Consumption tax rate</legend>
+              <div class="segmented segmented-full" role="group" aria-label="Tax category">
+                <button type="button" class="seg-btn is-active" id="tax-rate-10" data-tax-rate="0.10" aria-pressed="true">10% Standard retail</button>
+                <button type="button" class="seg-btn" id="tax-rate-8" data-tax-rate="0.08" aria-pressed="false">8% Takeaway food / drinks</button>
+              </div>
+            </fieldset>
+
+            <div class="field-row-split">
+              <div class="field">
+                <label for="purchase-date">Purchase date</label>
+                <input type="date" id="purchase-date" name="pdate">
+              </div>
+              <div class="field">
+                <label for="departure-date">Departure date from Japan</label>
+                <input type="date" id="departure-date" name="ddate">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label-inline">
+                <label for="fee-slider">Estimated refund operator fee</label>
+                <span class="mono fee-readout" id="fee-readout">1.5%</span>
+              </div>
+              <input type="range" id="fee-slider" name="fee" min="0" max="3" step="0.1" value="1.5">
+            </div>
+
+            <p class="live-note">Updates automatically</p>
+          </form>
+        </div>
+
+        <div class="col-result" id="tax-result" aria-live="polite" tabindex="-1">
+          <div class="verdict-banner" id="tax-verdict-banner">
+            <p class="verdict-text" id="tax-verdict-text">Up to ¥2,000, before any service fee.</p>
+          </div>
+
+          <div class="result-body">
+            <div class="tax-numbers-panel">
+              <div class="measurement-strip" id="tax-metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Before tax</span>
+                  <span class="metric-value mono" id="tax-metric-extax">¥20,000</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Gross tax</span>
+                  <span class="metric-value mono" id="tax-metric-gross">¥2,000</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Days to exit</span>
+                  <span class="metric-value mono" id="tax-metric-days">7 days</span>
+                </div>
+              </div>
+              <p class="net-estimate" id="tax-net-estimate"></p>
+              <p class="reason-text" id="tax-reason"></p>
+              <p class="fine-note" id="tax-fx-note"></p>
+            </div>
+
+            <!-- 3-Step Visual Refund Flow -->
+            <div class="tax-flow-wrap">
+              <h3 class="block-title">How the November 1, 2026 refund works</h3>
+              <ol class="tax-steps-grid">
+                <li class="tax-step">
+                  <span class="step-num mono">1</span>
+                  <strong class="step-title">Pay full price at store</strong>
+                  <span class="step-desc">¥5,000+ before tax per store/day. General goods &amp; consumables combined; no sealed bags or ¥500k cap.</span>
+                </li>
+                <li class="tax-step">
+                  <span class="step-num mono">2</span>
+                  <strong class="step-title">Verify at customs kiosk</strong>
+                  <span class="step-desc"><strong>BEFORE checking in suitcases at the airline counter</strong>, within 90 days. Keep items unused and inspectable.</span>
+                </li>
+                <li class="tax-step">
+                  <span class="step-num mono">3</span>
+                  <strong class="step-title">Refund to your card</strong>
+                  <span class="step-desc">Carry purchases out yourself. Separate self-arranged postal shipping (<span lang="ja">別送</span>) is abolished.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="result-bottom-bar">
+              <div class="action-bar-row">
+                <a href="https://www.japan.travel/en/plan/airport-access/" class="btn btn-primary action-link" id="tax-cta-link" target="_blank" rel="noopener noreferrer">
+                  Check Japan airport access options
+                </a>
+                <button type="button" class="btn btn-outline copy-link-btn" data-copy-target="tax">
+                  Copy link to this result
+                </button>
+              </div>
+              <p class="disclosure-text" id="tax-disclosure">Official Japan National Tourism Organization guide. No commission.</p>
+              <div class="sources-row">
+                <span class="sources-label">Official sources:</span>
+                <a href="https://www.mlit.go.jp/kankocho/tax-free/index.html" target="_blank" rel="noopener noreferrer">Japan Tourism Agency (JA)</a>
+                <a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/0523.htm" target="_blank" rel="noopener noreferrer">National Tax Agency (JA)</a>
+                <span class="verified-date mono">Verified 2026-12-29</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: ROOM CONTROLS -->
+    <section
+      id="panel-controls"
+      class="tool-panel no-print"
+      role="tabpanel"
+      aria-labelledby="tab-controls"
+      hidden
+    >
+      <div class="controls-header-row">
+        <h2 class="section-title">What does this button do?</h2>
+        <div class="panel-switcher-wrap">
+          <span class="switcher-label" id="panel-switcher-label">Choose a control panel</span>
+          <div class="panel-switcher" role="group" aria-labelledby="panel-switcher-label">
+            <button type="button" class="panel-switch-btn is-active" data-appliance="ac" aria-pressed="true">Air conditioner <span lang="ja">エアコン</span></button>
+            <button type="button" class="panel-switch-btn" data-appliance="bath" aria-pressed="false">Bath panel <span lang="ja">給湯器</span></button>
+            <button type="button" class="panel-switch-btn" data-appliance="washer" aria-pressed="false">Washer-dryer <span lang="ja">洗濯乾燥機</span></button>
+            <button type="button" class="panel-switch-btn" data-appliance="washlet" aria-pressed="false">Washlet <span lang="ja">温水洗浄便座</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col controls-split">
+        <div class="col-input">
+          <p class="diagram-prompt">Tap any Japanese button on the diagram below to see what it does.</p>
+          <div class="svg-stage" id="appliance-svg-stage"></div>
+
+          <details class="kanji-details">
+            <summary>Browse all button labels as a list</summary>
+            <div class="kanji-index" id="appliance-kanji-index"></div>
+          </details>
+        </div>
+
+        <div class="col-result" id="controls-result" aria-live="polite" tabindex="-1">
+          <div class="verdict-banner" id="control-verdict-banner">
+            <p class="verdict-text" id="control-verdict-text">Select any button on the panel.</p>
+          </div>
+
+          <div class="result-body">
+            <div class="control-term-row">
+              <span class="control-kanji" id="control-kanji" lang="ja">冷房</span>
+              <span class="control-romaji" id="control-romaji">reibo</span>
+            </div>
+
+            <p class="reason-text" id="control-explanation"></p>
+            <div class="hazard-box" id="control-hazard-box" hidden>
+              <p class="hazard-title" id="control-hazard-title">Warning</p>
+              <p class="hazard-body" id="control-hazard-body"></p>
+            </div>
+            <p class="tip-text" id="control-tip" hidden></p>
+
+            <div class="result-bottom-bar">
+              <div class="action-bar-row">
+                <button type="button" class="btn btn-outline copy-link-btn" data-copy-target="controls">
+                  Copy link to this result
+                </button>
+              </div>
+              <div class="sources-row">
+                <span class="sources-label">Standard Japanese residential &amp; hotel control markings</span>
+                <span class="verified-date mono">Verified 2026-12-29</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFLINE PRINTABLE SURVIVAL PACK -->
+    <section class="survival-pack no-print" id="survival-pack-section" aria-labelledby="survival-pack-heading">
+      <div class="pack-inner">
+        <div class="pack-copy">
+          <h2 id="survival-pack-heading">Offline Printable Survival Pack</h2>
+          <p class="pack-desc">6 printable A4 PDF sheets (Shinkansen rules, Yamato rates &amp; waybill guide, Nov 2026 tax-free flowchart, all 4 room panels, 2026–2027 JR Pass break-even sheet, and IC card &amp; Suica guide) plus 7 offline 1080×1920 phone cards. Instant ZIP download after Stripe checkout.</p>
+          <p class="pack-launch-note" id="pack-launch-note" hidden>Instant ZIP download via Stripe Checkout.</p>
+          <p class="pack-nudge" id="pack-nudge" hidden>You checked three or more control panels. Save the offline pack to your phone photos before losing signal.</p>
+        </div>
+        <div class="pack-actions">
+          <button type="button" class="btn btn-outline" id="toggle-preview-btn" aria-expanded="false" aria-controls="printable-sheet">
+            Preview free sample sheet
+          </button>
+          <a href="https://buy.stripe.com/8x2bJ3brm15UdXjbqX7AI00" class="btn btn-outline btn-strong-outline" id="buy-pack-link" target="_blank" rel="noopener noreferrer">
+            Buy offline pack (US$12)
+          </a>
+        </div>
+      </div>
+
+      <div class="pack-preview-grid" aria-label="Sample pages inside the offline survival pack">
+        <figure class="pack-preview-item">
+          <img src="./assets/preview-waybill.webp" width="640" height="906" loading="lazy" alt="Yamato TA-Q-BIN prepaid waybill fill-in sheet from the printable PDF pack">
+          <figcaption>Waybill fill-in sheet (PDF)</figcaption>
+        </figure>
+        <figure class="pack-preview-item">
+          <img src="./assets/preview-taxfree.webp" width="640" height="906" loading="lazy" alt="November 1, 2026 Japan tax-free refund flowchart and lookup table from the printable PDF pack">
+          <figcaption>Nov 2026 tax-free table (PDF)</figcaption>
+        </figure>
+        <figure class="pack-preview-item is-phone">
+          <img src="./assets/preview-bath-card.webp" width="420" height="747" loading="lazy" alt="Japanese bath and water heater wall panel offline phone card">
+          <figcaption>Bath panel card (Phone PNG)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- REAL PRINTABLE SAMPLE SHEET (expandable in browser, ALWAYS printed in @media print) -->
+    <section class="printable-sheet" id="printable-sheet" hidden aria-label="Offline printable survival sheet preview">
+      <div class="sheet-toolbar no-print">
+        <span class="sheet-toolbar-label">Free sample offline sheet preview (A4 / US Letter ready)</span>
+        <div class="sheet-toolbar-actions">
+          <button type="button" class="btn btn-outline btn-compact" id="print-sheet-now-btn">Print or save PDF</button>
+          <button type="button" class="btn btn-outline btn-compact" id="close-preview-btn">Hide preview</button>
+        </div>
+      </div>
+
+      <article class="sheet-page">
+        <header class="sheet-head">
+          <div>
+            <h2 class="sheet-title">TabiKit JP — Japan Offline Quick Reference</h2>
+            <p class="sheet-sub">Shinkansen luggage, Yamato TA-Q-BIN waybill, room controls, and Nov 2026 tax-free steps</p>
+          </div>
+          <span class="mono sheet-verified">Verified 2026-12-29</span>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="sheet-block">
+            <h3>Yamato TA-Q-BIN Prepaid Waybill (<span lang="ja">発払い伝票</span>)</h3>
+            <p class="sheet-note">Ask hotel reception or Yamato counter for the prepaid slip (<span lang="ja">発払い</span>). Write in English block letters; include the Japanese phone number.</p>
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>Japanese field</th>
+                  <th>What to write</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td lang="ja"><strong>お届け先</strong> (To)</td>
+                  <td>Next hotel postal code, address, phone number, hotel name. Add your check-in date and booking name.</td>
+                </tr>
+                <tr>
+                  <td lang="ja"><strong>ご依頼主</strong> (From)</td>
+                  <td>Current hotel address, phone number, and your full name.</td>
+                </tr>
+                <tr>
+                  <td lang="ja"><strong>品名</strong> (Contents)</td>
+                  <td><span lang="ja">衣類・日用品</span> (Clothes, daily items). Never pack cash, passports, or loose lithium batteries.</td>
+                </tr>
+                <tr>
+                  <td lang="ja"><strong>お届け希望日</strong></td>
+                  <td>Arrival date (1 day ahead for adjacent routes like Tokyo/Kyoto/Osaka or Osaka/Hiroshima/Fukuoka; 2 days ahead for Hokkaido or Tokyo to Hiroshima/Fukuoka).</td>
+                </tr>
+                <tr>
+                  <td lang="ja"><strong>時間帯</strong> (Time)</td>
+                  <td><span lang="ja">午前中</span> (Before 12:00), <span class="mono">14–16</span>, <span class="mono">16–18</span>, <span class="mono">18–20</span>, <span class="mono">19–21</span>.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="sheet-dynamic-summary" id="print-luggage-summary"></p>
+          </section>
+
+          <section class="sheet-block">
+            <h3>Tax-Free Refund at Departure (Nov 1, 2026 Rules)</h3>
+            <ol class="sheet-steps">
+              <li>Spend at least <span class="mono">¥5,000</span> before tax per store per day (general goods and consumables combined; no sealed bags).</li>
+              <li>Pay the full tax-included price at checkout and register your passport and refund method.</li>
+              <li>Carry the items out of Japan yourself within <span class="mono">90</span> days (self-arranged postal shipping <span lang="ja">別送</span> is abolished).</li>
+              <li>Complete customs verification at the airport or seaport kiosk <strong>before checking in your suitcases</strong> at the airline counter (keep items unused and inspectable until confirmed).</li>
+            </ol>
+            <p class="sheet-dynamic-summary" id="print-tax-summary"></p>
+          </section>
+        </div>
+
+        <section class="sheet-block sheet-full">
+          <h3>Room Appliance Quick Kanji Key</h3>
+          <table class="sheet-table sheet-table-compact">
+            <thead>
+              <tr>
+                <th>Panel</th>
+                <th>Key Japanese labels</th>
+                <th>Critical trap to avoid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AC <span lang="ja">エアコン</span></td>
+                <td><span lang="ja">運転/停止</span> Power, <span lang="ja">冷房</span> Cool, <span lang="ja">暖房</span> Heat, <span lang="ja">除湿</span> Dry, <span lang="ja">送風</span> Fan, <span lang="ja">温度</span> Temp</td>
+                <td>Select <span lang="ja">冷房</span> or <span lang="ja">暖房</span> first before pressing temperature arrows.</td>
+              </tr>
+              <tr>
+                <td>Bath <span lang="ja">給湯器</span></td>
+                <td><span lang="ja">運転</span> Hot water power, <span lang="ja">ふろ自動</span> Auto-fill tub, <span lang="ja">追いだき</span> Reheat, <span lang="ja">給湯温度</span> Shower temp</td>
+                <td><strong>Never press <span lang="ja">追いだき</span> with an empty tub.</strong> Put drain plug in before <span lang="ja">ふろ自動</span>.</td>
+              </tr>
+              <tr>
+                <td>Washer <span lang="ja">洗濯乾燥機</span></td>
+                <td><span lang="ja">洗濯</span> Wash, <span lang="ja">洗乾</span> Wash+Dry, <span lang="ja">乾燥</span> Dry, <span lang="ja">洗剤自動投入</span> Auto-detergent, <span lang="ja">予約</span> Finish timer</td>
+                <td>Do not add detergent when <span lang="ja">洗剤自動投入</span> is lit. Drying holds half the wash load.</td>
+              </tr>
+              <tr>
+                <td>Washlet <span lang="ja">温水洗浄便座</span></td>
+                <td><span lang="ja">止</span> Stop, <span lang="ja">おしり</span> Rear wash, <span lang="ja">ビデ</span> Bidet, <span lang="ja">水勢</span> Pressure, <span lang="ja">音姫</span> Privacy sound</td>
+                <td><span lang="ja">音姫</span> plays water audio only; use <span lang="ja">流す 大/小</span> or tank lever to flush.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-group">
+          <a href="https://www.japan.travel/en/plan/getting-connected/" id="footer-esim-link" target="_blank" rel="noopener noreferrer">Japan mobile data and eSIM guide</a>
+          <span class="footer-disclosure" id="footer-esim-disclosure">(official guide, no commission)</span>
+        </div>
+        <div class="footer-group">
+          <a href="https://oppo2357.github.io/yadoguide-studio/" id="footer-b2b-link" target="_blank" rel="noopener noreferrer">Hosting guests in Japan? YadoGuide Studio</a>
+        </div>
+      </div>
+      <nav class="footer-guides" aria-label="Japan travel guides">
+        <span class="footer-guides-label">Guides</span>
+        <a href="./suica-ic-card-guide.html">IC card &amp; Suica finder</a>
+        <a href="./suica-ic-card-guide-ko.html" lang="ko">한국어 교통카드(스이카) 찾기</a>
+        <a href="./suica-ic-card-guide-zh.html" lang="zh-Hant">繁體中文交通卡查詢</a>
+        <a href="./jr-pass-calculator.html">JR Pass 2026–2027 calculator</a>
+        <a href="./jr-pass-calculator-ko.html" lang="ko">한국어 JR 패스 계산기</a>
+        <a href="./jr-pass-calculator-zh.html" lang="zh-Hant">繁體中文 JR Pass 計算機</a>
+        <a href="./tokyo-to-kyoto-luggage.html">Tokyo to Kyoto luggage</a>
+        <a href="./luggage-calculator-ko.html" lang="ko">한국어 수하물 계산기</a>
+        <a href="./luggage-calculator-zh.html" lang="zh-Hant">繁體中文行李計算機</a>
+        <a href="./tokyo-to-kanazawa-luggage.html">Kanazawa luggage rules</a>
+        <a href="./japan-tax-free-refund-2026.html">Nov 2026 tax-free refund</a>
+        <a href="./japan-tax-free-refund-2026-ko.html" lang="ko">한국어 면세 계산기</a>
+        <a href="./japan-tax-free-refund-2026-zh.html" lang="zh-Hant">繁體中文退稅計算機</a>
+        <a href="./japanese-bath-panel-oidaki.html">Bath panel &amp; oidaki</a>
+        <a href="./japanese-air-conditioner-remote.html">AC remote guide</a>
+        <a href="./japanese-washing-machine-buttons.html">Washer-dryer buttons</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="appliances.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

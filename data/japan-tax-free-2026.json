@@ -1,0 +1,35 @@
+{
+  "dataset": "Japan Tax-Free Refund System (Effective November 1, 2026)",
+  "verified_date": "2026-12-29",
+  "effective_date": "2026-11-01",
+  "status": "active",
+  "tool_urls": {
+    "en": "https://oppo2357.github.io/tabikit-jp/japan-tax-free-refund-2026.html",
+    "ko": "https://oppo2357.github.io/tabikit-jp/japan-tax-free-refund-2026-ko.html",
+    "zh-Hant": "https://oppo2357.github.io/tabikit-jp/japan-tax-free-refund-2026-zh.html"
+  },
+  "sources": [
+    "https://www.mlit.go.jp/kankocho/tax-free/index.html",
+    "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/0523.htm"
+  ],
+  "rules": {
+    "checkout_payment": "Pay full tax-included price at the store; register passport and refund method.",
+    "minimum_before_tax_jpy_per_store_per_day": 5000,
+    "minimum_tax_included_10_pct_jpy": 5500,
+    "minimum_tax_included_8_pct_jpy": 5400,
+    "tax_rates": {
+      "standard_retail_pct": 10,
+      "reduced_takeaway_food_nonalcoholic_pct": 8
+    },
+    "departure_window_days_from_day_after_purchase": 90,
+    "pre_checkin_verification_required": true,
+    "pre_checkin_warning": "Complete customs export verification at the airport or seaport kiosk before checking in suitcases at the airline counter, keeping items unused and inspectable.",
+    "refund_processor_handling_fee_note": "Handling fees vary by store or refund processor (0% to roughly 1.55% or operator schedule)."
+  },
+  "abolished_on_2026_11_01": [
+    "Separation between General Goods and Consumables (now combined toward a single JPY 5,000 before-tax minimum).",
+    "JPY 500,000 per-day cap on consumables.",
+    "Special tamper-proof sealed plastic bags for consumables.",
+    "Self-arranged separate overseas postal or courier shipping (besso / 別送); travelers must carry items out in person."
+  ]
+}

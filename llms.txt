@@ -1,0 +1,49 @@
+# TabiKit JP — 2026–2027 Japan Travel Calculators & Verified Reference Data
+
+> Free, offline-capable static calculators and guides for foreign travelers in Japan, built exclusively from Japanese primary sources (JR Central, JR East, JR West, JR Hokkaido, Fukuoka City Subway, Yamato Transport, Japan Tourism Agency / MLIT, National Tax Agency).
+
+Site: https://oppo2357.github.io/tabikit-jp/
+Verified: 2026-12-30
+
+## Core Interactive Calculators (17 Public Pages)
+
+### All-in-One Hub
+- [TabiKit JP Interactive Hub (EN)](https://oppo2357.github.io/tabikit-jp/): Shinkansen oversized baggage & Yamato TA-Q-BIN calculator, Nov 1, 2026 Japan tax-free refund calculator, and interactive 4-panel Japanese room appliance decoder (AC, Bath/Kyutoki, Washer-Dryer, Washlet).
+
+### Japan IC Card & Suica Compatibility Finder (2026–2027)
+- [Japan IC Card & Suica Compatibility Finder (EN)](https://oppo2357.github.io/tabikit-jp/suica-ic-card-guide.html): Phone (iPhone XS/XR+ iOS 17.2+, overseas Samsung Galaxy, other overseas Android, Osaifu-Keitai Android, no smartphone), arrival airport (NRT, HND, KIX, FUK, CTS), and traveler age (adult, child 6–11, under 6).
+- [일본 교통카드(스이카·이코카) 호환 찾기 (KO)](https://oppo2357.github.io/tabikit-jp/suica-ic-card-guide-ko.html)
+- [日本交通卡（Suica・ICOCA）相容查詢 (ZH-Hant)](https://oppo2357.github.io/tabikit-jp/suica-ic-card-guide-zh.html)
+
+### Japan Rail Pass & Regional Pass Calculator (2026–2027)
+- [Japan Rail Pass 2026–2027 Break-Even Calculator (EN)](https://oppo2357.github.io/tabikit-jp/jr-pass-calculator.html): Compares individual Shinkansen tickets, regional passes (Kansai–Hiroshima ¥17,000, Kansai Wide ¥12,000, Hokuriku Arch ¥35,000), and nationwide JR Pass including the Oct 1, 2026 overseas agency price hike (¥50,000 online vs ¥53,000 agency).
+- [2026–2027 일본 JR 패스 계산기 (KO)](https://oppo2357.github.io/tabikit-jp/jr-pass-calculator-ko.html)
+- [2026–2027 日本 JR Pass 划算度計算機 (ZH-Hant)](https://oppo2357.github.io/tabikit-jp/jr-pass-calculator-zh.html)
+
+### Shinkansen Oversized Baggage & Yamato TA-Q-BIN
+- [Tokyo to Kyoto Luggage Guide (EN)](https://oppo2357.github.io/tabikit-jp/tokyo-to-kyoto-luggage.html): Tokaido Shinkansen 160 cm / 250 cm / ¥1,000 unreserved rules vs verbatim Yamato TA-Q-BIN Kanto–Kansai rates (Size 120–200) and the 200 cm vs 250 cm trap.
+- [Tokyo, Kyoto & Nagoya to Kanazawa Luggage Guide (EN)](https://oppo2357.github.io/tabikit-jp/tokyo-to-kanazawa-luggage.html): Clarifies JR East Hokuriku & JR West Hokuriku/Thunderbird (no oversized seat booking) vs Tokaido transfer routes.
+- [일본 신칸센 특대수하물 & 야마토 택배 계산기 (KO)](https://oppo2357.github.io/tabikit-jp/luggage-calculator-ko.html)
+- [日本新幹線特大行李預約＆黑貓宅急便運費計算機 (ZH-Hant)](https://oppo2357.github.io/tabikit-jp/luggage-calculator-zh.html)
+
+### Japan Tax-Free Refund Overhaul (Effective Nov 1, 2026)
+- [Japan Tax-Free Refund Rules & Table (EN)](https://oppo2357.github.io/tabikit-jp/japan-tax-free-refund-2026.html): Post-departure refund system active since Nov 1, 2026 (pay tax-included, ¥5,000+ before-tax combined threshold, abolished ¥500k cap / sealed bags / self-arranged postal shipping, 90-day exit window, verify at customs before suitcase check-in).
+- [일본 면세 환급 계산기 2026년 11월 신제도 (KO)](https://oppo2357.github.io/tabikit-jp/japan-tax-free-refund-2026-ko.html)
+- [2026 日本退稅新制計算機（11月起事後退稅）(ZH-Hant)](https://oppo2357.github.io/tabikit-jp/japan-tax-free-refund-2026-zh.html)
+
+### Interactive Japanese Room Appliance Decoders
+- [Japanese Bath & Water Heater Panel (給湯器) Guide](https://oppo2357.github.io/tabikit-jp/japanese-bath-panel-oidaki.html)
+- [Japanese Air Conditioner Remote (エアコン) Guide](https://oppo2357.github.io/tabikit-jp/japanese-air-conditioner-remote.html)
+- [Japanese Washer-Dryer (洗濯乾燥機) Buttons Guide](https://oppo2357.github.io/tabikit-jp/japanese-washing-machine-buttons.html)
+
+## Open Machine-Readable Reference Data (JSON)
+- [Yamato Transport TA-Q-BIN 2026 Official 11-Region Cash Rates](https://oppo2357.github.io/tabikit-jp/data/yamato-taqbin-2026.json)
+- [2026–2027 Japan Rail Pass & Regional Pass Fares](https://oppo2357.github.io/tabikit-jp/data/jr-pass-2026.json)
+- [Nov 1, 2026 Japan Tax-Free Refund System Rules](https://oppo2357.github.io/tabikit-jp/data/japan-tax-free-2026.json)
+- [2026–2027 Japan Airport IC Card & Device Compatibility Matrix](https://oppo2357.github.io/tabikit-jp/data/ic-card-2026.json)
+
+## Key Verified 2026–2027 Facts
+- **IC Cards:** Regular physical Suica and PASMO resumed sales on March 1, 2025 (¥500 deposit, 10-year validity). Welcome Suica (NRT/HND) has ¥0 deposit, 28-day validity, non-refundable. KIX sells ICOCA; FUK sells Hayakaken at Fukuokakuko Subway Station Domestic Terminal (SUGOCA is at JR Hakata Station); CTS sells Kitaca. Up to 2 children under 6 ride local trains free per adult. Tokaido/Sanyo/Kyushu Shinkansen requires SmartEX + linked IC card or paper ticket.
+- **JR Pass (Oct 1, 2026):** Adult Ordinary 7/14/21-day passes cost ¥50,000 / ¥80,000 / ¥100,000 online vs ¥53,000 / ¥84,000 / ¥105,000 at overseas agencies. JR West 5-day Kansai–Hiroshima Area Pass is ¥17,000 (includes Nozomi/Mizuho).
+- **Luggage:** Tokaido/Sanyo/Kyushu Shinkansen requires a free oversized baggage seat reservation for 161–250 cm (¥1,000 onboard without booking); JR East and JR West Hokuriku/Thunderbird require no booking up to 250 cm. Yamato TA-Q-BIN caps at Size 200 (200 cm / 30 kg) and bills the larger of size class or weight class.
+- **Tax-Free (Nov 1, 2026):** Pay tax-included in store, verify at customs before airline bag drop within 90 days. Minimum ¥5,000 before tax per store per day; general goods and consumables combined; ¥500,000 cap, sealed bags, and self-arranged postal shipping (別送) abolished.

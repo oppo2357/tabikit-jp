@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本新幹線特大行李預約＆黑貓宅急便運費計算機（2026–2027）| TabiKit JP</title>
+  <meta name="description" content="輸入行李箱長寬高（cm／吋）與重量，即時判別日本新幹線是否須預約特大行李座位，並依 2026 黑貓宅急便官方現金含稅運費表試算寄送價格與提前寄件日期。">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://oppo2357.github.io/tabikit-jp/luggage-calculator-zh.html">
+  <link rel="alternate" hreflang="en" href="https://oppo2357.github.io/tabikit-jp/tokyo-to-kyoto-luggage.html">
+  <link rel="alternate" hreflang="ko" href="https://oppo2357.github.io/tabikit-jp/luggage-calculator-ko.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://oppo2357.github.io/tabikit-jp/luggage-calculator-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://oppo2357.github.io/tabikit-jp/tokyo-to-kyoto-luggage.html">
+  <meta property="og:url" content="https://oppo2357.github.io/tabikit-jp/luggage-calculator-zh.html">
+  <meta property="og:title" content="日本新幹線特大行李預約＆黑貓宅急便運費計算機（2026–2027）| TabiKit JP">
+  <meta property="og:description" content="東海道・山陽・九州新幹線 160 cm 預約規定對照 JR東日本・北陸新幹線，並即時試算黑貓宅急便尺寸／重量計費級距與 200 cm 上限。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "日本新幹線行李箱超過幾公分需要預約特大行李座位？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "搭乘東海道・山陽・九州・西九州新幹線（東京–名古屋–京都–大阪–廣島–福岡）時，含輪子與提把之三邊總和超過 160 cm 至 250 cm 以內須事先預約「特大行李放置處附帶席」。事前預約免費，未預約直接上車將加收 ¥1,000 手續費。160 cm 以內免預約；JR東日本（東北・北陸等）及 JR西日本北陸新幹線・雷鳥號在 250 cm 以內均無預約制度。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "從東京寄黑貓宅急便行李箱到京都或大阪要多少錢？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依 2026 年日本黑貓宅急便官方現金含稅運費表，關東（東京）寄往關西（京都・大阪）運費為：Size 120（15 kg 以下）¥2,170、Size 140（20 kg 以下）¥2,780、Size 160（25 kg 以下）¥3,160、Size 180（30 kg 以下）¥4,480、Size 200（30 kg 以下）¥5,410。至營業所或超商自行寄件可折抵 ¥100。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "行李箱三邊總和 120 cm 但重 22 公斤，黑貓宅急便會怎麼計費？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "黑貓宅急便以尺寸級距與重量級距「較大者」計費。22 kg 屬於 Size 160（25 kg 以下）重量級距，因此即使尺寸僅 120 cm 仍須計收 Size 160 運費（東京寄京都為 ¥3,160）。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "三邊總和 201 cm 到 250 cm 的特大行李箱可以用黑貓宅急便寄送嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不行。一般黑貓宅急便上限為 Size 200（三邊總和 200 cm 且重 30 kg 以下）。201 至 250 cm 的行李箱預約特大行李座位後可搭新幹線，但無法以一般黑貓宅急便寄送。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至計算機</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="TabiKit JP 首頁">
+        <span class="brand-mark" aria-hidden="true">TK</span>
+        <span class="brand-name">TabiKit JP</span>
+      </a>
+      <a href="./jr-pass-calculator-zh.html" class="btn btn-outline btn-compact">JR Pass 計算機</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell">
+    <div class="guide-top-row">
+      <nav class="guide-breadcrumb" aria-label="網站導覽">
+        <a href="./index.html">TabiKit JP</a>
+        <span aria-hidden="true">/</span>
+        <span>新幹線行李＆黑貓宅急便計算機</span>
+      </nav>
+      <nav class="lang-switch" aria-label="切換語言">
+        <a href="./tokyo-to-kyoto-luggage.html" class="lang-link" lang="en" hreflang="en">English</a>
+        <a href="./luggage-calculator-ko.html" class="lang-link" lang="ko" hreflang="ko">한국어</a>
+        <a href="./luggage-calculator-zh.html" class="lang-link" lang="zh-Hant" aria-current="page">繁體中文</a>
+      </nav>
+    </div>
+
+    <header class="guide-hero">
+      <h1>這個行李箱搭新幹線需要預約嗎？</h1>
+      <p class="guide-lead">輸入行李箱長寬高與重量，立即確認各新幹線路線特大行李預約規定，並試算日本黑貓宅急便官方運費與寄件期限。</p>
+    </header>
+
+    <section id="luggage-i18n-app" data-lang="zh" class="two-col" aria-label="新幹線特大行李與黑貓宅急便運費計算機">
+      <div class="col-input">
+        <form id="luggage-form" class="calc-form" novalidate>
+          <div class="field-group" role="group" aria-labelledby="preset-group-label">
+            <span class="group-legend" id="preset-group-label">常見行李箱快速點選</span>
+            <div class="preset-grid" id="bag-presets">
+              <button type="button" class="preset-btn" data-bag-preset="carryon" data-l="55" data-w="40" data-h="20" data-wt="10" aria-pressed="false">
+                <span class="preset-name">登機箱</span>
+                <span class="preset-meta mono">115 cm</span>
+              </button>
+              <button type="button" class="preset-btn" data-bag-preset="medium" data-l="68" data-w="46" data-h="26" data-wt="15" aria-pressed="false">
+                <span class="preset-name">中型</span>
+                <span class="preset-meta mono">140 cm</span>
+              </button>
+              <button type="button" class="preset-btn is-active" data-bag-preset="large" data-l="75" data-w="50" data-h="30" data-wt="18" aria-pressed="true">
+                <span class="preset-name">大型</span>
+                <span class="preset-meta mono">155 cm</span>
+              </button>
+              <button type="button" class="preset-btn" data-bag-preset="oversized" data-l="82" data-w="56" data-h="37" data-wt="22" aria-pressed="false">
+                <span class="preset-name">特大型</span>
+                <span class="preset-meta mono">175 cm</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group" role="group" aria-labelledby="dim-group-label">
+            <div class="group-header">
+              <span class="group-legend" id="dim-group-label">行李箱尺寸（三邊總和）</span>
+              <div class="segmented" role="group" aria-label="尺寸單位">
+                <button type="button" class="seg-btn is-active" data-dim-unit="cm" aria-pressed="true">cm</button>
+                <button type="button" class="seg-btn" data-dim-unit="in" aria-pressed="false">in</button>
+              </div>
+            </div>
+            <p class="field-helper" id="dim-helper">請輸入含輪子與提把的長、寬、高。</p>
+            <div class="dim-grid">
+              <div class="field">
+                <label for="bag-length">高 (<span data-dim-unit-label>cm</span>)</label>
+                <input type="number" id="bag-length" name="l" inputmode="decimal" min="1" max="400" step="any" value="75" aria-describedby="dim-helper" required>
+              </div>
+              <div class="field">
+                <label for="bag-width">寬 (<span data-dim-unit-label>cm</span>)</label>
+                <input type="number" id="bag-width" name="w" inputmode="decimal" min="1" max="400" step="any" value="50" aria-describedby="dim-helper" required>
+              </div>
+              <div class="field">
+                <label for="bag-height">厚 (<span data-dim-unit-label>cm</span>)</label>
+                <input type="number" id="bag-height" name="h" inputmode="decimal" min="1" max="400" step="any" value="30" aria-describedby="dim-helper" required>
+              </div>
+            </div>
+            <p class="field-error" id="dim-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-row-split aligned-row">
+            <div class="field">
+              <div class="field-head">
+                <label for="bag-weight">重量 <span class="opt-label">（選填）</span></label>
+                <div class="segmented segmented-sm" role="group" aria-label="重量單位">
+                  <button type="button" class="seg-btn is-active" data-wt-unit="kg" aria-pressed="true">kg</button>
+                  <button type="button" class="seg-btn" data-wt-unit="lb" aria-pressed="false">lb</button>
+                </div>
+              </div>
+              <input type="number" id="bag-weight" name="wt" inputmode="decimal" min="0" max="200" step="any" value="18" placeholder="不確定可留空">
+              <p class="field-error" id="weight-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="travel-date">移動日期（預計抵達日）</label>
+              </div>
+              <input type="date" id="travel-date" name="date">
+            </div>
+          </div>
+
+          <div class="field-row-split">
+            <div class="field">
+              <label for="origin-city">出發地</label>
+              <select id="origin-city" name="from">
+                <option value="tokyo">東京（關東）</option>
+                <option value="hakone">箱根・橫濱（關東）</option>
+                <option value="nagano">長野（信越）</option>
+                <option value="sendai">仙台（東北）</option>
+                <option value="nagoya">名古屋（中部）</option>
+                <option value="kanazawa">金澤（北陸）</option>
+                <option value="kansai">京都・大阪（關西）</option>
+                <option value="hiroshima">廣島（中國）</option>
+                <option value="fukuoka">福岡（九州）</option>
+                <option value="sapporo">札幌（北海道）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dest-city">目的地</label>
+              <select id="dest-city" name="to">
+                <option value="tokyo">東京（關東）</option>
+                <option value="hakone">箱根・橫濱（關東）</option>
+                <option value="nagano">長野（信越）</option>
+                <option value="sendai">仙台（東北）</option>
+                <option value="nagoya">名古屋（中部）</option>
+                <option value="kanazawa">金澤（北陸）</option>
+                <option value="kansai" selected>京都・大阪（關西）</option>
+                <option value="hiroshima">廣島（中國）</option>
+                <option value="fukuoka">福岡（九州）</option>
+                <option value="sapporo">札幌（北海道）</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="advanced-toggle" id="line-details">
+            <summary>
+              <span>搭乘路線：<strong id="detected-line-summary">自動判別（東海道・山陽・九州新幹線）</strong></span>
+              <span class="summary-action">變更</span>
+            </summary>
+            <div class="advanced-body">
+              <div class="field">
+                <label for="shinkansen-line">手動指定新幹線路線</label>
+                <select id="shinkansen-line" name="line">
+                  <option value="auto">依起迄點自動判別</option>
+                  <option value="tokaido_sanyo_kyushu">東海道・山陽・九州・西九州新幹線</option>
+                  <option value="jr_east">JR東日本（東北・上越・北陸・秋田・山形）</option>
+                  <option value="jr_west_hokuriku">JR西日本（北陸新幹線＋雷鳥號）</option>
+                  <option value="non_shinkansen">無新幹線（國內線航班・一般鐵路・巴士）</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <p class="live-note">輸入後自動即時試算</p>
+        </form>
+      </div>
+
+      <div class="col-result" id="luggage-result" aria-live="polite" tabindex="-1">
+        <div class="verdict-banner" id="luggage-verdict-banner">
+          <p class="verdict-text" id="luggage-verdict-text">無須預約特大行李座位，可直接攜帶上車。</p>
+        </div>
+
+        <div class="result-body">
+          <div class="size-scale-wrap">
+            <div class="scale-pin-track">
+              <div class="scale-pin" id="scale-pin" style="left: 55.36%;">
+                <span class="scale-pin-label">您的行李：<span class="mono" id="metric-total-cm">155 cm</span></span>
+              </div>
+            </div>
+            <div class="scale-bar" aria-hidden="true">
+              <span class="scale-seg scale-seg-free"></span>
+              <span class="scale-seg scale-seg-taqbin"></span>
+              <span class="scale-seg scale-seg-rail"></span>
+              <span class="scale-seg scale-seg-over"></span>
+              <span class="scale-marker-line" id="scale-marker-line" style="left: 55.36%;"></span>
+            </div>
+            <div class="scale-ticks" aria-hidden="true">
+              <span class="scale-tick mono" style="left: 0%;">0</span>
+              <span class="scale-tick mono" style="left: 57.14%;">160</span>
+              <span class="scale-tick mono" style="left: 71.43%;">200</span>
+              <span class="scale-tick mono" style="left: 89.29%;">250</span>
+            </div>
+            <div class="scale-legend">
+              <span><strong class="mono">≤160 cm</strong> 免預約</span>
+              <span><strong class="mono">≤200 cm</strong> 黑貓上限</span>
+              <span><strong class="mono">≤250 cm</strong> 新幹線上限</span>
+              <span class="scale-weight-pill">重量：<strong class="mono" id="metric-weight">18 kg</strong></span>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-head">
+                <h2 class="block-title">親自帶上新幹線</h2>
+                <span class="corridor-note" id="metric-corridor">東海道・山陽・九州新幹線</span>
+              </div>
+              <p class="compare-status" id="shinkansen-status-title">免預約直接上車</p>
+              <p class="reason-text" id="luggage-reason">三邊總和 155 cm 符合 160 cm 以內規定，可置於上方行李架或座位前方。</p>
+            </div>
+
+            <div class="compare-col compare-col-yamato" id="yamato-block">
+              <div class="compare-head">
+                <h2 class="block-title">黑貓宅急便寄送</h2>
+                <span class="mono size-tag" id="yamato-size-tag">Size 160</span>
+              </div>
+              <p class="yamato-fare" id="yamato-fare">約 ¥3,160（約 NT$664）</p>
+              <p class="yamato-dropoff" id="yamato-dropoff-date">建議提前 1 天於截單前寄件</p>
+              <p class="yamato-detail" id="yamato-detail">官方現金含稅運費。</p>
+              <p class="hazard-note" id="yamato-warning" hidden></p>
+              <label class="checkbox-row checkbox-compact" for="yamato-dropoff" id="yamato-dropoff-wrap">
+                <input type="checkbox" id="yamato-dropoff" name="dropoff">
+                <span>超商或營業所自行寄件（<span class="mono">-¥100</span>）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="result-bottom-bar">
+            <div class="action-bar-row">
+              <a href="https://smart-ex.jp/en/index.php" class="btn btn-outline action-link" id="luggage-cta-link" target="_blank" rel="noopener noreferrer">查看 JR 官方 SmartEX 訂票資訊</a>
+              <button type="button" class="btn btn-outline copy-link-btn" id="lug-copy-btn">複製結果連結</button>
+            </div>
+            <p class="disclosure-text" id="luggage-disclosure">JR 官方 SmartEX 頁面，無分潤佣金。</p>
+            <p class="fine-note" id="yamato-fx-note">依黑貓宅急便官方現金含稅運費表計算（參考匯率 1 JPY ≈ 0.21 TWD）。機場宅急便另收機場手續費且須提早寄件。</p>
+            <div class="sources-row">
+              <span class="sources-label">官方資料來源：</span>
+              <a href="https://global.jr-central.co.jp/en/info/oversized-baggage/" target="_blank" rel="noopener noreferrer">JR Central</a>
+              <a href="https://www.jreast.co.jp/multi/en/" target="_blank" rel="noopener noreferrer">JR East</a>
+              <a href="https://www.kuronekoyamato.co.jp/ytc/search/estimate/kanto.html" target="_blank" rel="noopener noreferrer">黑貓宅急便 (JA)</a>
+              <span class="verified-date mono">Verified 2026-12-29</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>行李尺寸對照：新幹線規定 vs 黑貓宅急便上限</h2>
+      <div class="table-scroll">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>三邊總和（長＋寬＋高）</th>
+              <th>東海道・山陽・九州新幹線</th>
+              <th>JR東日本／JR西日本北陸</th>
+              <th>黑貓宅急便寄送</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">160 cm</span> 以內（<span class="mono">30 kg</span> 以內）</td>
+              <td>免預約（上方行李架或腳邊）</td>
+              <td>免預約</td>
+              <td>可寄送（<span class="mono">Size 60–160</span>）</td>
+            </tr>
+            <tr>
+              <td>超過 <span class="mono">160 cm</span> 至 <span class="mono">200 cm</span></td>
+              <td>須預約特大行李座位（免費；未預約收 <span class="mono">¥1,000</span>）</td>
+              <td>免預約（車廂末端先到先放）</td>
+              <td>可寄送（<span class="mono">Size 180</span>、<span class="mono">200</span> 超商常拒收）</td>
+            </tr>
+            <tr class="is-hazard-row">
+              <td>超過 <span class="mono">200 cm</span> 至 <span class="mono">250 cm</span></td>
+              <td>預約特大行李座位後可搭車</td>
+              <td>可搭車（先到先放）</td>
+              <td><strong>無法寄送</strong>（超過 <span class="mono">Size 200</span> 上限）</td>
+            </tr>
+            <tr class="is-hazard-row">
+              <td>超過 <span class="mono">250 cm</span> 或超過 <span class="mono">30 kg</span></td>
+              <td><strong>禁止帶上車</strong></td>
+              <td><strong>禁止帶上車</strong></td>
+              <td><strong>無法寄送</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Offline Survival Pack CTA (Sole filled .btn-primary on page) -->
+    <section class="jr-pack-band" aria-labelledby="zh-lug-pack-heading">
+      <div class="jr-pack-media">
+        <img class="guide-pack-thumb" src="./assets/preview-waybill.webp" width="640" height="906" loading="lazy" alt="黑貓宅急便預付託運單（発払い伝票）填寫指南 PDF 預覽">
+        <div class="jr-pack-copy">
+          <h2 id="zh-lug-pack-heading">日本旅遊離線隨身手冊包（US$12）</h2>
+          <p>內含 6 頁 A4 可列印 PDF（日本交通卡與 Suica 指南、黑貓宅急便託運單填寫範例、新幹線特大行李規定、2026年11月退稅新制表、JR Pass 試算表、房間家電 4 大面板翻譯）＋ 7 張手機離線圖卡（ZIP 即時下載）。本手冊內容為英文介面搭配日文漢字原字標示。</p>
+        </div>
+      </div>
+      <a href="https://buy.stripe.com/8x2bJ3brm15UdXjbqX7AI00" class="btn btn-primary action-link jr-pack-cta" target="_blank" rel="noopener noreferrer">購買離線手冊包（US$12）</a>
+    </section>
+
+    <nav class="guide-nav" aria-label="TabiKit JP 更多繁體中文日本旅遊工具">
+      <h2>繁體中文日本旅遊計算機與指南</h2>
+      <div class="guide-nav-list">
+        <a href="./suica-ic-card-guide-zh.html">日本交通卡（Suica・ICOCA）查詢（繁體中文）</a>
+        <a href="./jr-pass-calculator-zh.html">2026–2027 JR Pass 划算度計算機（繁體中文）</a>
+        <a href="./japan-tax-free-refund-2026-zh.html">2026年11月日本退稅計算機（繁體中文）</a>
+        <a href="./japanese-bath-panel-oidaki.html">日本浴室熱水器面板按鍵</a>
+        <a href="./japanese-air-conditioner-remote.html">日本冷氣遙控器翻譯</a>
+        <a href="./japanese-washing-machine-buttons.html">日本洗脫烘洗衣機按鍵</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-group">
+        <a href="./index.html">TabiKit JP</a>
+      </div>
+      <div class="footer-group">
+        <a href="https://oppo2357.github.io/yadoguide-studio/" target="_blank" rel="noopener noreferrer">日本旅宿・民宿業者專用：YadoGuide Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="luggage-i18n.js"></script>
+</body>
+</html>

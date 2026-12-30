@@ -1,0 +1,95 @@
+{
+  "dataset": "2026-2027 Japan Transit IC Card & Airport Compatibility Reference",
+  "verified_date": "2026-12-30",
+  "regular_suica_pasmo_resumed_date": "2025-03-01",
+  "tool_urls": {
+    "en": "https://oppo2357.github.io/tabikit-jp/suica-ic-card-guide.html",
+    "ko": "https://oppo2357.github.io/tabikit-jp/suica-ic-card-guide-ko.html",
+    "zh-Hant": "https://oppo2357.github.io/tabikit-jp/suica-ic-card-guide-zh.html"
+  },
+  "sources": [
+    "https://www.jreast.co.jp/multi/en/pass/suica.html",
+    "https://www.westjr.co.jp/global/en/howto/icoca/",
+    "https://subway.city.fukuoka.lg.jp/eng/fare/hayakaken.php",
+    "https://www.jrhokkaido.co.jp/global/english/ticket/kitaca/index.html"
+  ],
+  "devices": {
+    "iphone": {
+      "label": "iPhone XS, XR or later (iOS 17.2+)",
+      "digital_wallet_supported_for_adults": true,
+      "cards": ["Suica", "PASMO", "ICOCA"],
+      "deposit_jpy": 0,
+      "note": "Works regardless of country of purchase; Apple Wallet issues adult-fare cards only."
+    },
+    "galaxy": {
+      "label": "Samsung Galaxy bought outside Japan",
+      "digital_wallet_supported_for_adults": "selected_models_only",
+      "note": "JR East announced Mobile Suica support for selected overseas Samsung Galaxy models; verify JR East's current supported model list first, otherwise buy a physical IC card."
+    },
+    "android": {
+      "label": "Other Android bought outside Japan",
+      "digital_wallet_supported_for_adults": false,
+      "note": "This phone cannot add Suica, PASMO or ICOCA to Google Wallet. Buy a physical IC card on arrival."
+    },
+    "android-jp": {
+      "label": "Android with Osaifu-Keitai",
+      "digital_wallet_supported_for_adults": true,
+      "cards": ["Suica", "PASMO", "ICOCA"],
+      "deposit_jpy": 0
+    },
+    "none": {
+      "label": "Older iPhone or no smartphone",
+      "digital_wallet_supported_for_adults": false,
+      "note": "Buy a physical IC card at your arrival airport or station."
+    }
+  },
+  "airports": {
+    "nrt": {
+      "name": "Narita Airport (NRT)",
+      "primary_tourist_card": "Welcome Suica",
+      "deposit_jpy": 0,
+      "validity_days": 28,
+      "refundable": false,
+      "regular_card_note": "Regular physical Suica and PASMO resumed sales on 2025-03-01 (JPY 500 refundable deposit, 10-year validity)."
+    },
+    "hnd": {
+      "name": "Haneda Airport (HND)",
+      "primary_tourist_card": "Welcome Suica",
+      "deposit_jpy": 0,
+      "validity_days": 28,
+      "refundable": false,
+      "regular_card_note": "Regular physical Suica and PASMO resumed sales on 2025-03-01 (JPY 500 refundable deposit, 10-year validity)."
+    },
+    "kix": {
+      "name": "Kansai Airport (KIX)",
+      "primary_card": "ICOCA",
+      "deposit_jpy": 500,
+      "validity_years_from_last_use": 10,
+      "refundable": true
+    },
+    "fuk": {
+      "name": "Fukuoka Airport (FUK)",
+      "primary_card": "Hayakaken",
+      "deposit_jpy": 500,
+      "validity_years_from_last_use": 10,
+      "refundable": true,
+      "station_note": "Sold at Fukuoka City Subway Fukuokakuko Station (Domestic Terminal). JR Kyushu SUGOCA is sold at JR Hakata Station."
+    },
+    "cts": {
+      "name": "New Chitose / Sapporo Airport (CTS)",
+      "primary_card": "Kitaca",
+      "deposit_jpy": 500,
+      "validity_years_from_last_use": 10,
+      "refundable": true
+    }
+  },
+  "traveler_age_rules": {
+    "adult": "Age 12+; standard adult fare (digital or physical IC card).",
+    "child": "Ages 6-11; buy a physical Child IC card at a staffed ticket office with the child's passport so half-fare deducts automatically.",
+    "under6": "Up to 2 children under 6 ride local trains and subways free per fare-paying adult (3rd+ child, solo child, or child occupying an own reserved seat requires a child ticket)."
+  },
+  "hazards": {
+    "shinkansen": "Tokaido, Sanyo, and Kyushu Shinkansen cannot be entered by tapping an unlinked IC card; link your IC card in SmartEX first or buy a paper Shinkansen ticket.",
+    "region": "Cannot tap into one JR IC card region and tap out in another on local JR trains (e.g., Tokyo Suica area to Nagoya TOICA or Kyoto ICOCA area); buy a paper ticket for cross-region local rides."
+  }
+}
